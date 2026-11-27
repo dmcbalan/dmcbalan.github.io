@@ -132,7 +132,10 @@ h1{font-size:clamp(2rem,5.4vw,4rem);margin-bottom:1.3rem}
 .note{margin-top:1.8rem;font-weight:500}
 /* audience */
 .aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}
-.aud div{border-radius:1.4rem;padding:1.6rem;color:#fff;background:linear-gradient(140deg,var(--g1),var(--g2))}
+.aud>*{display:block;border-radius:1.4rem;padding:1.6rem;color:#fff;text-decoration:none;background:linear-gradient(140deg,var(--g1),var(--g2))}
+a.aud-c,.aud>a{transition:transform .25s,box-shadow .25s}.aud>a:hover,.aud>a:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -18px var(--g2)}
+.aud-go{display:inline-block;margin-top:1rem;font-weight:600;font-size:.95rem;border-bottom:2px solid rgba(255,255,255,.55)}
+.bc{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:1rem;font-size:.9rem;opacity:.8}.bc a{color:inherit}.bc [aria-current]{font-weight:600}
 .aud h3{font-size:1.15rem;margin-bottom:.5rem}.aud p{margin:0;opacity:.95;font-size:.97rem}
 /* steps */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;counter-reset:s}
@@ -610,7 +613,7 @@ footer.f{padding:1.8rem 0 5.5rem}
 /* ===== v4: footer ===== */
 footer.ft{position:relative;isolation:isolate;overflow:hidden;color:#C9D2F2;border:0;padding:4.5rem 0 6.5rem;background:radial-gradient(60% 80% at 15% 0%,rgba(111,134,255,.28),transparent 60%),radial-gradient(50% 70% at 90% 100%,rgba(46,230,184,.16),transparent 60%),#070B1F}
 footer.ft::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#3D5AFE,#9B5CFF,#12C2A0)}
-.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:2.5rem;padding-bottom:3rem}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:2rem;padding-bottom:3rem}
 .ft-brand p{margin:1.1rem 0 1.4rem;max-width:36ch;color:#A9B5DA;font-size:.95rem;line-height:1.6}
 footer.ft .logo{color:#fff}
 .ft-soc{display:flex;gap:.6rem}
@@ -949,13 +952,13 @@ html.tv .tg{display:none}
 </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
+<section id="dlya-kogo" style="padding-top:0"><div class="wrap">
 <h2 class="rv">Для дітей, підлітків і дорослих</h2>
-<p class="lead rv">Ті самі курси, але різна подача та темп.</p>
+<p class="lead rv">Ті самі напрямки, але різна подача, темп і цілі. Оберіть свою сторінку.</p>
 <div class="aud rv">
-<div style="--g1:#3D5AFE;--g2:#7A4DFF"><h3>🧒 Діти</h3><p>Навчання через гру: Scratch, прості ігри, творчі завдання. Короткі кроки та багато практики.</p></div>
-<div style="--g1:#7A4DFF;--g2:#E04DB8"><h3>🧑‍🎓 Підлітки</h3><p>Справжній код, власні проєкти, сайти, дизайн і відео. Те, що стане в пригоді в школі та для майбутньої професії.</p></div>
-<div style="--g1:#0FA58A;--g2:#2F7BFF"><h3>🧑‍💼 Дорослі</h3><p>Комп’ютерна грамотність, ШІ для роботи, Python з нуля, зміна професії. Без поспіху, у зручному темпі.</p></div>
+<a href="/dlya-ditey/" style="--g1:#3D5AFE;--g2:#7A4DFF"><h3>🧒 Діти · 6–11 років</h3><p>Навчання через гру: Scratch, прості ігри, творчі завдання. Короткі кроки та багато практики.</p><span class="aud-go">Програмування для дітей →</span></a>
+<a href="/dlya-pidlitkiv/" style="--g1:#7A4DFF;--g2:#E04DB8"><h3>🧑‍🎓 Підлітки · 12–17 років</h3><p>Справжній код, власні проєкти, сайти, дизайн і відео. Шкільна інформатика й олімпіади.</p><span class="aud-go">IT-курси для підлітків →</span></a>
+<a href="/dlya-doroslykh/" style="--g1:#0FA58A;--g2:#2F7BFF"><h3>🧑‍💼 Дорослі · 18+</h3><p>Комп’ютерна грамотність, ШІ для роботи, Python з нуля, зміна професії. Без поспіху, у зручному темпі.</p><span class="aud-go">Курси для дорослих →</span></a>
 </div></div></section>
 
 <section id="perevagy" style="padding-top:0"><div class="wrap">
@@ -1105,6 +1108,7 @@ html.tv .tg{display:none}
 <a href="https://www.facebook.com/profile.php?id=61593327659850&amp;locale=uk_UA" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.200c0-.8.2-1.200 1.300-1.200H17V2h-2.700C11.200 2 10 3.800 10 6v2H7.500v3.200H10V22h4v-10.800h2.800L17.300 8z"/></svg></a>
 </div></div>
 <div class="ft-col"><p class="ft-h">Курси</p><a href="#napryamy">Програмування для дітей</a><a href="#napryamy">Python</a><a href="#napryamy">Створення ігор</a><a href="#napryamy">Створення сайтів</a><a href="#napryamy">Графічний дизайн</a><a href="#napryamy">Відеомонтаж</a><a href="#napryamy">Штучний інтелект</a><a href="#napryamy">Базова інформатика</a></div>
+<div class="ft-col"><p class="ft-h">Для кого</p><a href="/dlya-ditey/">Дітям 6–11 років</a><a href="/dlya-pidlitkiv/">Підліткам 12–17 років</a><a href="/dlya-doroslykh/">Дорослим 18+</a></div>
 <div class="ft-col"><p class="ft-h">Навігація</p><a href="#napryamy">Курси</a><a href="#roboty">Роботи</a><a href="#perevagy">Переваги</a><a href="#probne">Пробний урок</a><a href="#vidguky">Відгуки</a><a href="#faq">Питання</a><a href="#pro-mene">Про мене</a></div>
 <div class="ft-col ft-contact"><p class="ft-h">Контакти</p>
 <a href="tel:+380981796309">📞 +38 098 179 63 09</a>
