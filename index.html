@@ -175,6 +175,8 @@ h1{font-size:clamp(2rem,5.4vw,4rem);margin-bottom:1.3rem}
 .r footer{display:flex;align-items:center;gap:.7rem;font-size:.9rem;color:var(--mute)}
 .av{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:linear-gradient(135deg,var(--acc),var(--mint));flex:none}
 .stars{color:var(--hi);letter-spacing:.1em;font-size:.9rem;display:block}
+.r footer small{display:block;font-size:.76rem;opacity:.8;margin-top:.1rem}
+.r.live p{margin:auto 0;padding:.6rem 0 1.2rem;font-size:clamp(1.08rem,1.6vw,1.25rem);font-weight:500;line-height:1.45}
 /* telegram */
 .tgb{contain:paint;border-radius:2rem;padding:clamp(1.8rem,5vw,3.5rem);color:#fff;background:linear-gradient(120deg,#1E6BFF,#7A4DFF 55%,#18C8B0);position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center}
 .tgb::after{content:"✈";position:absolute;right:-1rem;bottom:-3rem;font-size:14rem;opacity:.14;transform:rotate(-12deg)}
@@ -1036,7 +1038,7 @@ html.tv .tg{display:none}
 
 <section id="vidguky"><div class="wrap">
 <h2 class="rv">Що кажуть <span class="grad">батьки та учні</span></h2>
-<p class="lead rv">Відгуки з Telegram та повідомлень.</p>
+<p class="lead rv">Відгуки з Telegram та оцінки уроків, які учні ставлять у своєму кабінеті.</p>
 <div class="slw rv"><button class="sbtn" id="rp" aria-label="Попередній відгук">‹</button>
 <div class="rev" id="rev" role="region" aria-label="Відгуки" tabindex="0">
 <figure class="r" style="margin-inline:0"><span class="stars">★★★★★</span><p>Мій син розпочав знайомство з IT-світом разом з учителем Дмитром Баланом. Заняття будувались у цікавій формі, використовувався індивідуальний підхід до дитини. Вчитель намагається донести складний матеріал максимально зрозумілим та доступним способом, використовуючи живі приклади та інтерактивні завдання. Дякуємо та рекомендуємо вчителя!</p><footer><span class="av">М</span>Мама учня</footer></figure>
@@ -1132,7 +1134,7 @@ const gen=encodeURIComponent('👋 Добрий день, Дмитре!\n\nХо�
 $$('.cta a.btn:not(.ghost), .fab, .fcta').forEach(a=>{if(a.href.startsWith(TG))a.href=TG+'?text='+gen});
 
 /* reviews slider */
-(function(){const tr=$('#rev'),dots=$('#rd'),prev=$('#rp'),next=$('#rn');const kids=[...tr.children],N=kids.length;
+(function(){const tr=$('#rev'),dots=$('#rd'),prev=$('#rp'),next=$('#rn');let kids=[...tr.children],N=kids.length;
 let hold=false,vis=false,tm;
 const gap=()=>parseFloat(getComputedStyle(tr).columnGap||getComputedStyle(tr).gap)||0;
 const stp=()=>kids[0].getBoundingClientRect().width+gap();
@@ -1160,7 +1162,19 @@ addEventListener('pointerup',endD);addEventListener('pointercancel',endD);
 tr.addEventListener('click',e=>{if(mv>4){e.preventDefault();e.stopPropagation();mv=0}},true);
 tr.addEventListener('dragstart',e=>e.preventDefault());
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});build();
+window.revRebuild=()=>{kids=[...tr.children];N=kids.length;tr.scrollLeft=0;build()}; /* після підвантаження живих відгуків */
 })();
+/* live reviews: оцінки 5★ з коментарем з кабінетів учнів (Firestore reviews/, лише читання) */
+(function(){var P='rozklad-zanyat-fe37b',K='AIzaSyC3sdw4lgVnVQ1srJjxQ__3TGTBnmLQOZQ';
+fetch('https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents/reviews?pageSize=100&key='+K).then(function(r){return r.ok?r.json():null}).then(function(j){
+if(!j||!j.documents)return;
+var e=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
+var L=j.documents.map(function(d){var f=d.fields||{},s=function(k){return f[k]&&f[k].stringValue||''};return{n:s('name'),t:s('text'),d:s('date'),h:!!(f.hidden&&f.hidden.booleanValue)}})
+.filter(function(x){return!x.h&&x.t&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)}).sort(function(a,b){return b.d.localeCompare(a.d)}).slice(0,12);
+if(!L.length)return;
+document.getElementById('rev').insertAdjacentHTML('afterbegin',L.map(function(x){return'<figure class="r live" style="margin-inline:0"><span class="stars">★★★★★</span><p>'+e(x.t)+'</p><footer><span class="av">'+e((x.n||'У').charAt(0))+'</span><span>'+e(x.n||'Учень')+'<small>✓ оцінка уроку в кабінеті учня · '+new Date(x.d+'T12:00').toLocaleDateString('uk',{day:'numeric',month:'long'})+'</small></span></footer></figure>'}).join(''));
+if(window.revRebuild)revRebuild();
+}).catch(function(){});})();
 /* theme */
 $('#theme').onclick=()=>{const d=document.documentElement,dk=matchMedia('(prefers-color-scheme:dark)').matches;const cur=d.dataset.theme||(dk?'dark':'light');d.dataset.theme=cur=='dark'?'light':'dark'};
 /* reveal + bar */
