@@ -1,10 +1,10 @@
 BALAN STUDY — структура сайту
 =============================
 index.html            головна сторінка (весь текст — звичайний HTML, можна редагувати)
-dlya-ditey/, dlya-pidlitkiv/, dlya-doroslykh/   сторінки для дітей 6–11, підлітків 12–17, дорослих 18+
-                      ЗГЕНЕРОВАНІ з index.html скриптом tools/build_audience.py — вручну не редагуйте.
-                      Після будь-якої зміни index.html:  python tools/build_audience.py
-                      Тексти цих сторінок (H1, курси, FAQ…) — у тому ж скрипті, у списку PAGES.
+dlya-ditey/, dlya-pidlitkiv/, dlya-doroslykh/   окремі сторінки для дітей 6–11, підлітків 12–17, дорослих 18+
+                      кожна зі своїм дизайном (стилі — у <style> сторінки); звичайний HTML, редагуйте прямо.
+                      Структура: оффер → для кого → переваги → програма → результати → пробний урок → відгуки → FAQ.
+assets/css/aud.css, assets/js/aud.js   спільна основа цих трьох сторінок (шапка, заявка в Telegram, FAQ, футер)
 404.html              сторінка «не знайдено»
 robots.txt, sitemap.xml, site.webmanifest, favicon.ico, favicon.svg
 assets/videos/        review-1.mp4 … review-5.mp4      (відеовідгуки)
