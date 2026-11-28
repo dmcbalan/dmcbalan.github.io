@@ -98,7 +98,7 @@
       return fetch('https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents:runQuery?key=' + K,
         { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredQuery: sq }) }).then(function (r) { return r.ok ? r.json() : null; });
     };
-    q(true).then(function (j) { return j || q(false); }).then(function (j) {
+    q(false).then(function (j) { // без складеного індексу: до 40 відгуків групи, сортуємо в браузері
         if (!j || !j.length) return;
         var docs = j.filter(function (x) { return x.document; }).map(function (x) { return x.document; });
         var L = docs.map(function (d) {
