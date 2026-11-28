@@ -913,7 +913,7 @@ html.tv .tg{display:none}
 @media(max-width:60rem){.ig-head{grid-template-columns:1fr;justify-items:start}.ig-tags{justify-content:flex-start}}
 
 </style>
-<link rel="stylesheet" href="/assets/css/app-show.css?v=1">
+<link rel="stylesheet" href="/assets/css/app-show.css?v=2">
 </head>
 <body>
 <a class="skip" href="#top">Перейти до змісту</a>
@@ -1228,7 +1228,8 @@ window.revRebuild=()=>{kids=[...tr.children];N=kids.length;tr.scrollLeft=0;build
 })();
 /* live reviews: оцінки 5★ з коментарем з кабінетів учнів (Firestore reviews/, лише читання) */
 (function(){var P='rozklad-zanyat-fe37b',K='AIzaSyC3sdw4lgVnVQ1srJjxQ__3TGTBnmLQOZQ';
-fetch('https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents/reviews?pageSize=100&key='+K).then(function(r){return r.ok?r.json():null}).then(function(j){
+/* лише 20 найсвіжіших: кожен візит = ≤ 20 читань, а не вся колекція (ліміт Firebase спільний із розкладом) */
+fetch('https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents:runQuery?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'reviews'}],orderBy:[{field:{fieldPath:'date'},direction:'DESCENDING'}],limit:20}})}).then(function(r){return r.ok?r.json():null}).then(function(j){j=j&&{documents:j.filter(function(x){return x.document}).map(function(x){return x.document})};
 if(!j||!j.documents)return;
 var e=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
 var L=j.documents.map(function(d){var f=d.fields||{},s=function(k){return f[k]&&f[k].stringValue||''};return{n:s('name'),t:s('text'),d:s('date'),h:!!(f.hidden&&f.hidden.booleanValue)}})

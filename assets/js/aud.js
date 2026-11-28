@@ -91,10 +91,17 @@
   if (aud && chat && window.fetch) {
     var P = 'rozklad-zanyat-fe37b', K = 'AIzaSyC3sdw4lgVnVQ1srJjxQ__3TGTBnmLQOZQ';
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
-    fetch('https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents/reviews?pageSize=200&key=' + K)
-      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-        if (!j || !j.documents) return;
-        var L = j.documents.map(function (d) {
+    // лише відгуки своєї групи й обмежена кількість: кожен візит = ≤ 20 читань (ліміт Firebase спільний із розкладом)
+    var q = function (sorted) {
+      var sq = { from: [{ collectionId: 'reviews' }], where: { fieldFilter: { field: { fieldPath: 'aud' }, op: 'EQUAL', value: { stringValue: aud } } }, limit: sorted ? 20 : 40 };
+      if (sorted) sq.orderBy = [{ field: { fieldPath: 'date' }, direction: 'DESCENDING' }]; // потребує складеного індексу aud+date
+      return fetch('https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents:runQuery?key=' + K,
+        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredQuery: sq }) }).then(function (r) { return r.ok ? r.json() : null; });
+    };
+    q(true).then(function (j) { return j || q(false); }).then(function (j) {
+        if (!j || !j.length) return;
+        var docs = j.filter(function (x) { return x.document; }).map(function (x) { return x.document; });
+        var L = docs.map(function (d) {
           var f = d.fields || {}, s = function (k) { return f[k] && f[k].stringValue || ''; };
           return { n: s('name'), t: s('text'), d: s('date'), a: s('aud'), h: !!(f.hidden && f.hidden.booleanValue) };
         }).filter(function (x) { return x.a === aud && !x.h && x.t && /^\d{4}-\d{2}-\d{2}$/.test(x.d); })
@@ -136,7 +143,7 @@
     };
 
     // як на головній: змістові картки теж «зупинки» для пульта, щоб не перескакувати цілі секції
-    $$('.ai-list li,.who>*,.why ol>li,.why>li,.lvls>li,.steps4 .card,.tl>li,.check li,.adv>div,.res2>div,.ach>*,.outc>*,.lesson li,.cab li,.proj article,.tsteps li,.steps li,.fmt>div,.me').forEach(function (c) { if (!c.hasAttribute('tabindex')) c.tabIndex = 0; });
+    $$('.wk:not(:has(a)),.ai-list li,.who>*,.why ol>li,.why>li,.lvls>li,.steps4 .card,.tl>li,.check li,.adv>div,.res2>div,.ach>*,.outc>*,.lesson li,.cab li,.proj article,.tsteps li,.steps li,.fmt>div,.me').forEach(function (c) { if (!c.hasAttribute('tabindex')) c.tabIndex = 0; });
     addEventListener('keydown', function (e) {
       var dir = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd' }[e.key];
       if (!dir || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
