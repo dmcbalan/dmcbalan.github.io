@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/css/aud.css?v=5">
+<link rel="stylesheet" href="/assets/css/app-show.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://balanstudy.com.ua/"},{"@type":"ListItem","position":2,"name":"Дорослим","item":"https://balanstudy.com.ua/dlya-doroslykh/"}]},
 {"@type":"WebPage","@id":"https://balanstudy.com.ua/dlya-doroslykh/#webpage","url":"https://balanstudy.com.ua/dlya-doroslykh/","name":"Комп’ютерні курси та Python для дорослих онлайн","inLanguage":"uk","isPartOf":{"@id":"https://balanstudy.com.ua/#website"},"about":{"@id":"https://balanstudy.com.ua/#org"},"audience":{"@type":"PeopleAudience","suggestedMinAge":18}},
@@ -135,7 +136,7 @@ h1{font-size:clamp(2.1rem,5.4vw,3.6rem)}
 <a class="btn" href="#probne">Пробний урок</a>
 <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
 </div>
-<nav class="mnav" id="mnav" aria-label="Меню" hidden><a href="#dlya-kogo">Для кого</a><a href="#shi">Предмет + ШІ</a><a href="#perevagy">Переваги</a><a href="#prohrama">Програма</a><a href="#rezultaty">Результати</a><a href="#zanyattia">Як проходить урок</a><a href="#proekty">Проєкти</a><a href="#vidguky">Відгуки</a><a href="#faq">Питання</a><a href="/">Головна сторінка</a><a class="btn" href="#probne">Пробний урок безкоштовно</a></nav>
+<nav class="mnav" id="mnav" aria-label="Меню" hidden><a href="#dlya-kogo">Для кого</a><a href="#shi">Предмет + ШІ</a><a href="#perevagy">Переваги</a><a href="#prohrama">Програма</a><a href="#rezultaty">Результати</a><a href="#dodatok">Додаток</a><a href="#proekty">Проєкти</a><a href="#vidguky">Відгуки</a><a href="#faq">Питання</a><a href="/">Головна сторінка</a><a class="btn" href="#probne">Пробний урок безкоштовно</a></nav>
 </header>
 
 <main id="top">
@@ -244,29 +245,16 @@ h1{font-size:clamp(2.1rem,5.4vw,3.6rem)}
 </div>
 </div></section>
 
-<!-- КАБІНЕТ -->
-<section id="kabinet"><div class="wrap">
-<div class="sec-head"><span class="kicker">Кабінет учня</span>
-<h2 class="rv">Особистий кабінет <span class="acc">для навчання</span></h2>
-<p class="lead rv">Усе в одному місці: розклад, матеріали, завдання й зв’язок з викладачем.</p></div>
-<div class="cab">
-<ul class="rv">
-<li><i>📅</i><div><b>Розклад онлайн</b><span>Заняття й переноси, запис на вільні вікна.</span></div></li>
-<li><i>📝</i><div><b>Нотатки з уроків</b><span>Теми й домашні завдання, щоб нічого не загубилось.</span></div></li>
-<li><i>📚</i><div><b>Перевірка завдань</b><span>Здаєте файл, посилання чи код — отримуєте коментар.</span></div></li>
-<li><i>💬</i><div><b>Чат з викладачем</b><span>Скриншоти, файли й голосові, коли щось не виходить.</span></div></li>
-<li><i>🎓</i><div><b>Сертифікат і портфоліо</b><span>Сторінка з роботами для клієнтів чи роботодавця.</span></div></li>
-<li><i>🔔</i><div><b>Сповіщення</b><span>Нагадування про заняття й нові коментарі.</span></div></li>
-</ul>
-<div class="mock rv" aria-hidden="true">
-<div class="mh"><span class="av">👨‍💼</span><div><b>Добрий день!</b><small>Python з нуля · 8 занять</small></div></div>
-<small>Прогрес курсу</small><div class="bar"><i></i></div>
-<div class="row"><span>Наступне заняття</span><b>Вт, 19:00</b></div>
-<div class="row"><span>Завдання: бот для звітів</span><b>✅ Перевірено</b></div>
-<div class="row"><span>Портфоліо</span><b>3 роботи</b></div>
-</div>
-</div>
-</div></section>
+<!-- ДОДАТОК ДЛЯ НАВЧАННЯ -->
+<section id="dodatok"><div class="wrap"><div class="as">
+<div class="as-side"><span class="as-k">Додаток для навчання <i>розробив сам</i></span>
+<h2>Власний онлайн-кабінет учня, <span class="acc">якого немає в інших</span></h2>
+<p class="as-lead">Я сам розробив онлайн-кабінет для своїх учнів: розклад із переносами, завдання з перевіркою, чат з викладачем і звіт прогресу. Усе в одному місці, без хаосу в месенджерах.</p>
+<div class="as-tabs" role="tablist" aria-label="Можливості кабінету"><button type="button" role="tab" aria-selected="true" aria-controls="asScr" data-shot="rozklad"><i>📅</i><span><b>Розклад онлайн</b><small>Усі заняття, переноси й відпрацювання в одному місці. Вільні вікна видно одразу, а записатися можна в пару кліків.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="kabinet"><i>🏠</i><span><b>Кабінет учня</b><small>Наступний урок, скільки занять лишилось в абонементі, кнопка входу на урок і оцінка після нього.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="dz"><i>📚</i><span><b>Домашні завдання</b><small>Учень здає роботу текстом, посиланням чи файлом, я перевіряю й пишу коментар. Видно, що вже зараховано.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="chat"><i>💬</i><span><b>Чат з викладачем</b><small>Текст, фото, файли й голосові. Питання не чекають до наступного уроку.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="zvit"><i>📊</i><span><b>Звіт для батьків</b><small>Щомісяця: скільки занять, які теми, ДЗ, нові медалі й мій відгук. Посиланням можна поділитися.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="nagorody"><i>🏅</i><span><b>Рівні й нагороди</b><small>XP за уроки й ДЗ, колекція медалей, сертифікати за курси й колесо бонусів раз на тиждень.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="personazh"><i>🐱</i><span><b>Свій персонаж</b><small>Герой, якого учень одягає сам: нові речі відкриваються з кожним рівнем.</small></span><span class="bar"><s></s></span></button></div>
+<p class="as-mdesc" aria-live="polite"></p>
+<ul class="as-facts"><li>📲 Встановлюється на телефон</li><li>🌍 Понад 20 мов інтерфейсу</li><li>🔔 Сповіщення</li><li>✅ Входить у навчання, без доплат</li></ul></div>
+<div class="as-dev"><div class="as-phone"><div class="as-scr" id="asScr"><img src="/assets/images/app/rozklad.webp" data-shot="rozklad" alt="Розклад онлайн — скріншот кабінету учня Balan Study" width="390" height="780" decoding="async" class="on"><img src="/assets/images/app/kabinet.webp" data-shot="kabinet" alt="Кабінет учня — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/dz.webp" data-shot="dz" alt="Домашні завдання — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/chat.webp" data-shot="chat" alt="Чат з викладачем — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/zvit.webp" data-shot="zvit" alt="Звіт для батьків — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/nagorody.webp" data-shot="nagorody" alt="Рівні й нагороди — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/personazh.webp" data-shot="personazh" alt="Свій персонаж — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"></div></div><p class="as-cap">Справжні скріншоти кабінету · демо-учень</p></div>
+</div></div></section>
 
 <!-- ПРОЄКТИ -->
 <section id="proekty" style="padding-top:1rem"><div class="wrap">
@@ -378,5 +366,6 @@ h1{font-size:clamp(2.1rem,5.4vw,3.6rem)}
 <a class="btn fab" href="#probne">Записатися</a>
 <script src="/assets/js/aud.js?v=5" defer></script>
 <script src="/assets/js/snow.js?v=1" defer></script>
+<script src="/assets/js/app-show.js?v=1" defer></script>
 </body>
 </html>

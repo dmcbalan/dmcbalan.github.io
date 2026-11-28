@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/css/aud.css?v=5">
+<link rel="stylesheet" href="/assets/css/app-show.css?v=1">
 <link rel="preload" as="image" href="/assets/images/dmytro-balan.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","@id":"https://balanstudy.com.ua/dlya-ditey/#bc","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://balanstudy.com.ua/"},{"@type":"ListItem","position":2,"name":"Програмування для дітей","item":"https://balanstudy.com.ua/dlya-ditey/"}]},
@@ -147,7 +148,7 @@ h1,h2{font-weight:600}h1{letter-spacing:-.025em}
 
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Balan Study — головна"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#lg"/></svg><span>Balan <span>Study</span></span></a>
-<nav class="nav" aria-label="Розділи сторінки"><a href="#dlya-kogo">Для кого</a><a href="#shi">З ШІ</a><a href="#prohrama">Програма</a><a href="#rezultaty">Результати</a><a href="#zanyattia">Як проходить урок</a><a href="#vidguky">Відгуки</a><a href="#faq">Питання</a></nav>
+<nav class="nav" aria-label="Розділи сторінки"><a href="#dlya-kogo">Для кого</a><a href="#shi">З ШІ</a><a href="#prohrama">Програма</a><a href="#rezultaty">Результати</a><a href="#dodatok">Додаток</a><a href="#vidguky">Відгуки</a><a href="#faq">Питання</a></nav>
 <a class="btn" href="#probne">Пробний урок</a>
 <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
 </div>
@@ -278,30 +279,16 @@ h1,h2{font-weight:600}h1{letter-spacing:-.025em}
 </div>
 </div></section>
 
-<!-- ОСОБИСТИЙ КАБІНЕТ -->
-<section id="kabinet"><div class="wrap">
-<div class="sec-head"><span class="kicker">Кабінет учня</span>
-<h2 class="rv">Особистий кабінет: <span class="mk">усе видно батькам</span></h2>
-<p class="lead rv">Кожен учень отримує свою сторінку. Там зібрано все про навчання, а дитину мотивують рівні й медалі.</p></div>
-<div class="cab">
-<ul class="rv">
-<li><i>📅</i><div><b>Розклад онлайн</b><span>Усі заняття й переноси в одному місці.</span></div></li>
-<li><i>📊</i><div><b>Щомісячний звіт</b><span>Теми, роботи й нові медалі за місяць. Посиланням можна поділитися.</span></div></li>
-<li><i>📚</i><div><b>Домашні завдання</b><span>Дитина здає роботу, я перевіряю й коментую.</span></div></li>
-<li><i>💬</i><div><b>Чат з викладачем</b><span>Текст, фото, файли й голосові.</span></div></li>
-<li><i>🏅</i><div><b>Рівні й медалі</b><span>XP за уроки й ДЗ, колекція медалей, свій персонаж.</span></div></li>
-<li><i>🎓</i><div><b>Сертифікати й портфоліо</b><span>Публічна сторінка з роботами, якою можна похвалитися рідним.</span></div></li>
-</ul>
-<div class="mock rv" aria-hidden="true">
-<div class="mh"><span class="av">🦊</span><div><b>Привіт, Аня!</b><small>Рівень 4 · Дослідниця</small></div></div>
-<small>До рівня 5</small><div class="bar"><i></i></div>
-<div class="row"><span>Наступне заняття</span><b>Ср, 16:00</b></div>
-<div class="row"><span>Домашнє завдання</span><b>✅ Зараховано</b></div>
-<div class="row"><span>Звіт за листопад</span><b>📊 Готовий</b></div>
-<div class="md">🎉 💪 🔥 🏅 🎨</div>
-</div>
-</div>
-</div></section>
+<!-- ДОДАТОК ДЛЯ НАВЧАННЯ -->
+<section id="dodatok"><div class="wrap"><div class="as">
+<div class="as-side"><span class="as-k">Додаток для навчання <i>розробив сам</i></span>
+<h2>Власний онлайн-кабінет учня, <span class="mk">якого немає в інших</span></h2>
+<p class="as-lead">Такого немає у звичайного репетитора: я сам розробив онлайн-кабінет для своїх учнів. Дитину мотивують рівні, медалі й власний персонаж, а батьки бачать розклад, домашні завдання й щомісячний звіт.</p>
+<div class="as-tabs" role="tablist" aria-label="Можливості кабінету"><button type="button" role="tab" aria-selected="true" aria-controls="asScr" data-shot="kabinet"><i>🏠</i><span><b>Кабінет учня</b><small>Наступний урок, скільки занять лишилось в абонементі, кнопка входу на урок і оцінка після нього.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="nagorody"><i>🏅</i><span><b>Рівні й нагороди</b><small>XP за уроки й ДЗ, колекція медалей, сертифікати за курси й колесо бонусів раз на тиждень.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="personazh"><i>🐱</i><span><b>Свій персонаж</b><small>Герой, якого учень одягає сам: нові речі відкриваються з кожним рівнем.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="dz"><i>📚</i><span><b>Домашні завдання</b><small>Учень здає роботу текстом, посиланням чи файлом, я перевіряю й пишу коментар. Видно, що вже зараховано.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="chat"><i>💬</i><span><b>Чат з викладачем</b><small>Текст, фото, файли й голосові. Питання не чекають до наступного уроку.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="zvit"><i>📊</i><span><b>Звіт для батьків</b><small>Щомісяця: скільки занять, які теми, ДЗ, нові медалі й мій відгук. Посиланням можна поділитися.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="rozklad"><i>📅</i><span><b>Розклад онлайн</b><small>Усі заняття, переноси й відпрацювання в одному місці. Вільні вікна видно одразу, а записатися можна в пару кліків.</small></span><span class="bar"><s></s></span></button></div>
+<p class="as-mdesc" aria-live="polite"></p>
+<ul class="as-facts"><li>📲 Встановлюється на телефон</li><li>🌍 Понад 20 мов інтерфейсу</li><li>🔔 Сповіщення</li><li>✅ Входить у навчання, без доплат</li></ul></div>
+<div class="as-dev"><div class="as-phone"><div class="as-scr" id="asScr"><img src="/assets/images/app/kabinet.webp" data-shot="kabinet" alt="Кабінет учня — скріншот кабінету учня Balan Study" width="390" height="780" decoding="async" class="on"><img src="/assets/images/app/nagorody.webp" data-shot="nagorody" alt="Рівні й нагороди — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/personazh.webp" data-shot="personazh" alt="Свій персонаж — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/dz.webp" data-shot="dz" alt="Домашні завдання — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/chat.webp" data-shot="chat" alt="Чат з викладачем — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/zvit.webp" data-shot="zvit" alt="Звіт для батьків — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/rozklad.webp" data-shot="rozklad" alt="Розклад онлайн — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"></div></div><p class="as-cap">Справжні скріншоти кабінету · демо-учень</p></div>
+</div></div></section>
 
 <!-- ЩО СТВОРЮЮТЬ -->
 <section id="proekty" style="padding-top:1rem"><div class="wrap">
@@ -352,7 +339,7 @@ h1,h2{font-weight:600}h1{letter-spacing:-.025em}
 <p class="lead rv">Ліворуч — відгуки з Telegram і свіжі оцінки уроків з кабінету учня. Праворуч — відеосторіс: гортайте свайпом.</p></div>
 <div class="rvx">
 <div class="phone rv"><div class="scr"><div class="cp-top"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#lg"/></svg><div><b>Balan Study · відгуки</b><small>Telegram</small></div></div>
-<div class="cp-body" id="cpBody" tabindex="0" aria-label="Текстові відгуки"><div class="day">Відгуки батьків і учнів</div><div class="bub"><p>Дуже дякую вчителю Дмитрові за його роботу з моїм 8-річним сином, який займається програмуванням в Scratch. Він уже пройшов 8 занять, і я бачу значні покращення. Вчитель дуже вміло пояснює завдання, що допомагає розвивати навички програмування у моєї дитини. Я також хочу відзначити проведення уроків українською мовою, що є дуже важливим для нас.</p><span class="who">Мама 8-річного учня · ★★★★★</span></div><div class="bub"><p>Дуже вдячна Дмитру за роботу та навчання Іллі! Терпіння, повага та лояльність! Ілля навіть став самостійнішим у роботі з комп’ютером, почав сам розбиратись у пошуковику, сам знаходити відповіді на запити кодів для програм. З великим задоволенням і зацікавленістю чекає на заняття і сам виконує домашню роботу.</p><span class="who">Мама Іллі · ★★★★★</span></div><div class="bub"><p>Мій син розпочав знайомство з IT-світом разом з учителем Дмитром Баланом. Заняття будувались у цікавій формі, використовувався індивідуальний підхід до дитини. Вчитель намагається донести складний матеріал максимально зрозумілим та доступним способом, використовуючи живі приклади та інтерактивні завдання. Дякуємо та рекомендуємо вчителя!</p><span class="who">Мама учня · ★★★★★</span></div><div class="bub"><p>Син сам просить «ще одне заняття») Спочатку боялась, що буде нудно, а виявилось навпаки. Зробили вже кілька ігор, Максим показує всім друзям.</p><span class="who">Олена, мама Максима · ★★★★★</span></div></div></div></div>
+<div class="cp-body" id="cpBody" tabindex="0" aria-label="Текстові відгуки"><div class="day">Відгуки батьків і учнів</div><div class="bub"><p>Щиро дякуємо Дмитру за цікаві та продуктивні заняття! Дитина із задоволенням відвідує уроки, адже навчання проходить легко, доступно та в дружній атмосфері. Маленькими кроками впевнено рухаємося до великих цілей і результатів! ❤️ Спробуйте — і ви не пошкодуєте 💯</p><span class="who">Мама учня · ★★★★★</span></div><div class="bub"><p>Дуже дякую вчителю Дмитрові за його роботу з моїм 8-річним сином, який займається програмуванням в Scratch. Він уже пройшов 8 занять, і я бачу значні покращення. Вчитель дуже вміло пояснює завдання, що допомагає розвивати навички програмування у моєї дитини. Я також хочу відзначити проведення уроків українською мовою, що є дуже важливим для нас.</p><span class="who">Мама 8-річного учня · ★★★★★</span></div><div class="bub"><p>Дуже вдячна Дмитру за роботу та навчання Іллі! Терпіння, повага та лояльність! Ілля навіть став самостійнішим у роботі з комп’ютером, почав сам розбиратись у пошуковику, сам знаходити відповіді на запити кодів для програм. З великим задоволенням і зацікавленістю чекає на заняття і сам виконує домашню роботу.</p><span class="who">Мама Іллі · ★★★★★</span></div><div class="bub"><p>Мій син розпочав знайомство з IT-світом разом з учителем Дмитром Баланом. Заняття будувались у цікавій формі, використовувався індивідуальний підхід до дитини. Вчитель намагається донести складний матеріал максимально зрозумілим та доступним способом, використовуючи живі приклади та інтерактивні завдання. Дякуємо та рекомендуємо вчителя!</p><span class="who">Мама учня · ★★★★★</span></div><div class="bub"><p>Син сам просить «ще одне заняття») Спочатку боялась, що буде нудно, а виявилось навпаки. Зробили вже кілька ігор, Максим показує всім друзям.</p><span class="who">Олена, мама Максима · ★★★★★</span></div></div></div></div>
 <div class="stories rv"><p class="st-h">🎥 Відеосторіс учнів</p><div class="deck" id="deck" tabindex="0" aria-label="Відеовідгуки: стрілки вліво й вправо перемикають"><div class="story"><video playsinline preload="none" poster="/assets/images/review-4-poster.jpg" src="/assets/videos/review-4.mp4" aria-label="Відеовідгук: Кирило, учень"></video><span class="bars"></span><button type="button" class="pl" tabindex="-1" aria-label="Відтворити"><span>▶</span></button><span class="cap">Кирило, учень</span></div><div class="story"><video playsinline preload="none" poster="/assets/images/review-3-poster.jpg" src="/assets/videos/review-3.mp4" aria-label="Відеовідгук: Учениця"></video><span class="bars"></span><button type="button" class="pl" tabindex="-1" aria-label="Відтворити"><span>▶</span></button><span class="cap">Учениця</span></div></div>
 <div class="gnav" id="deckNav"><button type="button" id="deckPrev" aria-label="Попереднє відео">‹</button><span class="gdots" id="deckDots"></span><button type="button" id="deckNext" aria-label="Наступне відео">›</button></div>
 <p class="ghint">Записані, коли моя школа ще називалася OSVI School.</p></div>
@@ -414,5 +401,6 @@ h1,h2{font-weight:600}h1{letter-spacing:-.025em}
 <a class="btn fab" href="#probne">Записатися</a>
 <script src="/assets/js/aud.js?v=5" defer></script>
 <script src="/assets/js/snow.js?v=1" defer></script>
+<script src="/assets/js/app-show.js?v=1" defer></script>
 </body>
 </html>

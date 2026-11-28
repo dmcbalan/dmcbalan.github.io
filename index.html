@@ -897,7 +897,23 @@ html.tv .tg{display:none}
 .aiband b::after{content:" + ШІ";font-size:.72rem;font-weight:800;padding:.12rem .45rem;margin-left:.4rem;border-radius:999px;background:#FFD23F;color:#1F2544;white-space:nowrap}
 .aiband li span{color:rgba(255,255,255,.85);font-size:.95rem}
 @media(max-width:56rem){.aiband{grid-template-columns:1fr;gap:1.5rem}}@media(max-width:34rem){.aiband li{grid-template-columns:1fr}}
+/* Instagram */
+.ig-head{display:grid;grid-template-columns:auto 1fr auto;gap:1rem 1.6rem;align-items:center;padding:1.2rem 1.4rem;border-radius:1.6rem;background:var(--surf);
+  border:2px solid transparent;background-image:linear-gradient(var(--surf),var(--surf)),linear-gradient(120deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4);background-origin:border-box;background-clip:padding-box,border-box;margin-top:1.4rem}
+.ig-prof{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:var(--ink)}
+.ig-ava{width:4.5rem;height:4.5rem;border-radius:50%;padding:3px;background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);flex:none}
+.ig-ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--surf)}
+.ig-prof b{display:block;font-size:1.1rem}.ig-prof small{color:var(--mute)}
+.ig-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.ig-tags li{font-size:.86rem;font-weight:600;padding:.3rem .75rem;border-radius:999px;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.ig-btn{background:linear-gradient(120deg,#F58529,#DD2A7B 50%,#8134AF)!important;color:#fff!important;white-space:nowrap}
+.ig-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(326px,86vw),340px);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.2rem .2rem .6rem;scrollbar-width:thin}
+.ig-card{scroll-snap-align:start;min-width:0}
+.ig-card .instagram-media{min-width:0!important;width:100%!important;margin:0!important;border-radius:1rem!important}
+@media(max-width:60rem){.ig-head{grid-template-columns:1fr;justify-items:start}.ig-tags{justify-content:flex-start}}
+
 </style>
+<link rel="stylesheet" href="/assets/css/app-show.css?v=1">
 </head>
 <body>
 <a class="skip" href="#top">Перейти до змісту</a>
@@ -1044,6 +1060,17 @@ html.tv .tg{display:none}
 </div></section>
 
 
+<!-- ДОДАТОК ДЛЯ НАВЧАННЯ -->
+<section id="dodatok" style="--card:var(--surf);--soft-bg:color-mix(in srgb,var(--acc) 12%,transparent)"><div class="wrap"><div class="as">
+<div class="as-side"><span class="as-k">Додаток для навчання <i>розробив сам</i></span>
+<h2>Власний онлайн-кабінет учня, <span class="grad">якого немає в інших</span></h2>
+<p class="as-lead">Такого немає у звичайного репетитора: я сам розробив онлайн-кабінет для своїх учнів. Розклад, домашні завдання з перевіркою, чат, рівні й медалі, свій персонаж і щомісячний звіт для батьків — усе в одному місці.</p>
+<div class="as-tabs" role="tablist" aria-label="Можливості кабінету"><button type="button" role="tab" aria-selected="true" aria-controls="asScr" data-shot="rozklad"><i>📅</i><span><b>Розклад онлайн</b><small>Усі заняття, переноси й відпрацювання в одному місці. Вільні вікна видно одразу, а записатися можна в пару кліків.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="kabinet"><i>🏠</i><span><b>Кабінет учня</b><small>Наступний урок, скільки занять лишилось в абонементі, кнопка входу на урок і оцінка після нього.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="dz"><i>📚</i><span><b>Домашні завдання</b><small>Учень здає роботу текстом, посиланням чи файлом, я перевіряю й пишу коментар. Видно, що вже зараховано.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="nagorody"><i>🏅</i><span><b>Рівні й нагороди</b><small>XP за уроки й ДЗ, колекція медалей, сертифікати за курси й колесо бонусів раз на тиждень.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="personazh"><i>🐱</i><span><b>Свій персонаж</b><small>Герой, якого учень одягає сам: нові речі відкриваються з кожним рівнем.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="chat"><i>💬</i><span><b>Чат з викладачем</b><small>Текст, фото, файли й голосові. Питання не чекають до наступного уроку.</small></span><span class="bar"><s></s></span></button><button type="button" role="tab" aria-selected="false" aria-controls="asScr" data-shot="zvit"><i>📊</i><span><b>Звіт для батьків</b><small>Щомісяця: скільки занять, які теми, ДЗ, нові медалі й мій відгук. Посиланням можна поділитися.</small></span><span class="bar"><s></s></span></button></div>
+<p class="as-mdesc" aria-live="polite"></p>
+<ul class="as-facts"><li>📲 Встановлюється на телефон</li><li>🌍 Понад 20 мов інтерфейсу</li><li>🔔 Сповіщення</li><li>✅ Входить у навчання, без доплат</li></ul></div>
+<div class="as-dev"><div class="as-phone"><div class="as-scr" id="asScr"><img src="/assets/images/app/rozklad.webp" data-shot="rozklad" alt="Розклад онлайн — скріншот кабінету учня Balan Study" width="390" height="780" decoding="async" class="on"><img src="/assets/images/app/kabinet.webp" data-shot="kabinet" alt="Кабінет учня — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/dz.webp" data-shot="dz" alt="Домашні завдання — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/nagorody.webp" data-shot="nagorody" alt="Рівні й нагороди — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/personazh.webp" data-shot="personazh" alt="Свій персонаж — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/chat.webp" data-shot="chat" alt="Чат з викладачем — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"><img src="/assets/images/app/zvit.webp" data-shot="zvit" alt="Звіт для батьків — скріншот кабінету учня Balan Study" width="390" height="780" loading="lazy" decoding="async"></div></div><p class="as-cap">Справжні скріншоти кабінету · демо-учень</p></div>
+</div></div></section>
+
 <section class="stage" id="video"><div class="wrap">
 <h2 class="rv">Відеовідгуки <span class="grad">учнів</span></h2>
 <p class="lead rv">Крутіть глобус пальцем чи мишею, а на центральному відео натисніть Play. Відео записані, коли моя школа ще називалася OSVI School.</p>
@@ -1059,6 +1086,9 @@ html.tv .tg{display:none}
 <p class="lead rv">Відгуки з Telegram та оцінки уроків, які учні ставлять у своєму кабінеті.</p>
 <div class="slw rv"><button class="sbtn" id="rp" aria-label="Попередній відгук">‹</button>
 <div class="rev" id="rev" role="region" aria-label="Відгуки" tabindex="0">
+<figure class="r" style="margin-inline:0"><span class="stars">★★★★★</span><p>Хочу от всей души выразить огромную благодарность нашему замечательному преподавателю IT-курсов — Дмитрию! ❤️ Мы занимаемся с Димой уже с 2024 года, и я с уверенностью могу сказать, что нам невероятно повезло с преподавателем! С самого первого пробного урока Дмитрий смог настолько заинтересовать мою дочь миром IT, что это увлечение переросло в нечто большее. Теперь она всерьёз задумывается о том, чтобы связать свою будущую профессию именно с этой сферой! Для меня, как для мамы, это лучшая оценка работы преподавателя! Дмитрий — настоящий педагог по призванию! Он умеет найти индивидуальный подход к каждому ребёнку, заинтересовать, поддержать и объяснить даже сложные вещи простым и понятным языком. Благодаря этому занятия проходят легко, интересно и с огромным удовольствием. Дочь всегда с нетерпением ждёт новых уроков! Особенно ценно, что Дима не просто даёт знания, а вдохновляет детей, помогает им поверить в себя и раскрыть свои способности. Дима, огромное Вам спасибо за профессионализм, терпение, внимание и искреннюю любовь к своему делу! ❤️ От всей души рекомендую Дмитрия! Такие преподаватели не просто учат — они вдохновляют детей и помогают им найти своё призвание! 🌟</p><footer><span class="av">М</span>Мама учениці · займаються з 2024 року</footer></figure>
+<figure class="r" style="margin-inline:0"><span class="stars">★★★★★</span><p>Мій син познайомився з Дмитром кілька років тому, коли починав вивчати програмування зі Scratch. Синові дуже подобалися заняття, а мені, як мамі, системний підхід до навчання та зрозуміла організація навчального процесу. Після певної перерви син захотів вивчати Python, і я, не вагаючись, знову звернулася до Дмитра. Зараз Андрій із задоволенням відвідує заняття, а у вільний час самостійно програмує та експериментує з кодом. Для мене це найкращий показник якісного навчання. Щиро дякую Дмитру за професіоналізм та вміння зацікавити дитину! Із задоволенням рекомендую!</p><footer><span class="av">М</span>Мама Андрія</footer></figure>
+<figure class="r" style="margin-inline:0"><span class="stars">★★★★★</span><p>Щиро дякуємо Дмитру за цікаві та продуктивні заняття! Дитина із задоволенням відвідує уроки, адже навчання проходить легко, доступно та в дружній атмосфері. Маленькими кроками впевнено рухаємося до великих цілей і результатів! ❤️ Спробуйте — і ви не пошкодуєте 💯</p><footer><span class="av">М</span>Мама учня</footer></figure>
 <figure class="r" style="margin-inline:0"><span class="stars">★★★★★</span><p>Мій син розпочав знайомство з IT-світом разом з учителем Дмитром Баланом. Заняття будувались у цікавій формі, використовувався індивідуальний підхід до дитини. Вчитель намагається донести складний матеріал максимально зрозумілим та доступним способом, використовуючи живі приклади та інтерактивні завдання. Дякуємо та рекомендуємо вчителя!</p><footer><span class="av">М</span>Мама учня</footer></figure>
 <figure class="r" style="margin-inline:0"><span class="stars">★★★★★</span><p>Дуже вдячна Дмитру за роботу та навчання Іллі! Терпіння, повага та лояльність! Дуже спокійно та дисципліновано. Ілля навіть став самостійнішим у роботі з комп’ютером, почав сам розбиратись у пошуковику, сам знаходити відповіді на запити кодів для програм. З великим задоволенням і зацікавленістю чекає на заняття і сам виконує домашню роботу. Дуже вдячна вчителю Дмитру за роботу і підхід до навчального процесу! Дякую!</p><footer><span class="av">І</span>Мама Іллі</footer></figure>
 <figure class="r" style="margin-inline:0"><span class="stars">★★★★★</span><p>Добрий день! Хочу сказати велике дякую Дмитру по IT! Син із задоволенням відвідує його заняття. Бачу великі результати у знаннях. Все зрозуміло і доступно для дитини. Плануємо пройти всі етапи навчання!</p><footer><span class="av">М</span>Мама учня</footer></figure>
@@ -1071,6 +1101,19 @@ html.tv .tg{display:none}
 </div>
 <button class="sbtn" id="rn" aria-label="Наступний відгук">›</button></div>
 <div class="sdots" id="rd"></div>
+</div></section>
+
+<section id="instagram" style="padding-top:0"><div class="wrap">
+<h2 class="rv">Instagram: <span class="grad">заняття зсередини</span></h2>
+<p class="lead rv">Відео з уроків, роботи учнів і корисне про IT та ШІ. Дивіться тут або підписуйтеся.</p>
+<div class="ig-head rv">
+<a class="ig-prof" href="https://www.instagram.com/dmitriy.balan/" target="_blank" rel="noopener"><span class="ig-ava"><img src="/assets/images/dmytro-balan.webp" alt="Дмитрій Балан в Instagram" width="72" height="72" loading="lazy" decoding="async"></span>
+<span><b>@dmitriy.balan</b><small>Дмитрій Балан · репетитор з інформатики та IT</small></span></a>
+<ul class="ig-tags"><li>🎬 Reels з уроків</li><li>🚀 Роботи учнів</li><li>🤖 IT і ШІ просто</li></ul>
+<a class="btn ig-btn" href="https://www.instagram.com/dmitriy.balan/" target="_blank" rel="noopener">Підписатися в Instagram</a>
+</div>
+<!-- Посилання на пости й Reels для показу на сайті: вставте через пробіл у data-posts, напр. https://www.instagram.com/reel/XXXX/ -->
+<div class="ig-grid" id="igGrid" data-posts=""></div>
 </div></section>
 
 <section id="telegram" style="padding-top:0"><div class="wrap"><div class="tgb rv">
@@ -1317,5 +1360,7 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEven
 })();
 </script>
 <script src="/assets/js/snow.js?v=1" defer></script>
+<script src="/assets/js/app-show.js?v=1" defer></script>
+<script src="/assets/js/insta.js?v=1" defer></script>
 </body>
 </html>
