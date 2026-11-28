@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M274ZPSP"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){var d=document.documentElement,u=navigator.userAgent||"",q=(location.search.match(/[?&]tv=([01])/)||[])[1];var tv=/SmartTV|SMART-TV|Tizen|Web0S|WebOS|NetCast|HbbTV|AppleTV|GoogleTV|Android[^)]*TV|BRAVIA|Viera|CrKey|Roku|PhilipsTV|Opera TV|DTV|VIDAA|Hisense|TV Safari/i.test(u)||/AFT[A-Z]/.test(u);if(q==="1")tv=true;if(q==="0")tv=false;d.classList.add("js");if(tv)d.classList.add("tv");})();</script>
+<script>(function(){var d=document.documentElement,u=navigator.userAgent||"",q=(location.search.match(/[?&]tv=([01])/)||[])[1];var tv=/SmartTV|SMART-TV|Tizen|Web0S|WebOS|NetCast|HbbTV|AppleTV|GoogleTV|Android[^)]*TV|BRAVIA|Viera|CrKey|Roku|PhilipsTV|Opera TV|DTV|VIDAA|Hisense|TV Safari/i.test(u)||/AFT[A-Z]/.test(u);if(q==="1")tv=true;if(q==="0")tv=false;d.classList.add("js");setTimeout(function(){if(!window.__aud)d.classList.remove("js")},2500);if(tv)d.classList.add("tv");})();</script>
 <title>Комп’ютерні курси, Python і ШІ для дорослих | Balan Study</title>
 <meta name="description" content="Python з нуля, ШІ для роботи, комп’ютерна грамотність, сайти й монтаж для дорослих. Онлайн 1:1 у вашому темпі, допомога із заробітком. Пробний урок — 0 ₴.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -140,6 +140,20 @@ h1{font-size:clamp(2.1rem,5.4vw,3.6rem)}
 .wk-f .tg{display:flex;flex-wrap:wrap;gap:.35rem}.wk-f .tg span{font-size:.76rem;font-weight:600;padding:.2rem .55rem;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
 .wk-l{font-size:.88rem;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}span.wk-l{color:var(--mute);font-weight:600}
 .wk-more{margin-top:1.4rem;color:var(--mute)}
+
+/* стрічка моїх робіт у «Перевагах» */
+.mq-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;margin:1.8rem 0 .8rem}
+.mq-h a{font-weight:700;font-size:.92rem;color:var(--acc);text-decoration:none}
+.mq{overflow:hidden;margin-inline:calc(-1 * clamp(1rem,4vw,2rem));padding:.3rem clamp(1rem,4vw,2rem) 1rem;mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.mq-t{display:flex;gap:1rem;width:max-content;animation:mq 60s linear infinite}
+.mq:hover .mq-t,.mq:focus-within .mq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - .5rem))}}
+.mq-i{flex:none;width:clamp(14rem,24vw,18rem);border-radius:1rem;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 14px 30px -22px rgba(14,26,51,.45);transition:transform .25s}
+.mq-i:hover{transform:translateY(-4px)}
+.mq-i img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block;background:#E6EBF5}
+.mq-i span{display:block;padding:.6rem .8rem .7rem}.mq-i b{display:block;font-size:.95rem}.mq-i small{color:var(--mute);font-size:.82rem}
+@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq-t{animation:none}}
+.tv .mq-t{animation:none}.tv .mq{overflow-x:auto}
 </style>
 </head>
 <body data-aud="adults">
@@ -200,7 +214,9 @@ h1{font-size:clamp(2.1rem,5.4vw,3.6rem)}
 <span class="kicker">Переваги</span>
 <h2 class="rv">Чому дорослим <span class="acc">зі мною зручно</span></h2>
 <p class="lead rv">Ви платите за результат і свій час, тому заняття побудовані навколо ваших задач.</p>
-<div class="adv rv">
+<div class="mq-h"><b>💼 Мої роботи для клієнтів</b><a href="#roboty">Усі роботи й чого навчу →</a></div>
+<div class="mq" aria-label="Мої роботи для клієнтів"><div class="mq-t"><a class="mq-i" href="#roboty"><img src="/assets/images/works/armoni.webp" alt="Naki Professional — робота Дмитрія Балана" width="720" height="405" loading="lazy" decoding="async"><span><b>Naki Professional</b><small>Лендінг · WordPress</small></span></a><a class="mq-i" href="#roboty"><img src="/assets/images/works/tarmedia.webp" alt="TarMedia — робота Дмитрія Балана" width="720" height="405" loading="lazy" decoding="async"><span><b>TarMedia</b><small>Сайт агенції · WordPress</small></span></a><a class="mq-i" href="#roboty"><img src="/assets/images/works/balan-study.webp" alt="Balan Study — робота Дмитрія Балана" width="720" height="405" loading="lazy" decoding="async"><span><b>Balan Study</b><small>Онлайн-школа · HTML/CSS/JS</small></span></a><a class="mq-i" href="#roboty"><img src="/assets/images/works/monument-orativ.webp" alt="Monument-Orativ — робота Дмитрія Балана" width="720" height="405" loading="lazy" decoding="async"><span><b>Monument-Orativ</b><small>Малий бізнес · WordPress</small></span></a><a class="mq-i" href="#roboty"><img src="/assets/images/works/check-in-sea.webp" alt="Check in Sea — робота Дмитрія Балана" width="720" height="405" loading="lazy" decoding="async"><span><b>Check in Sea</b><small>Онлайн-продаж · Wix</small></span></a><a class="mq-i" href="#roboty"><img src="/assets/images/works/vasomed.webp" alt="Vasomed Clinic — робота Дмитрія Балана" width="720" height="405" loading="lazy" decoding="async"><span><b>Vasomed Clinic</b><small>Клініка в Чехії · WordPress</small></span></a><a class="mq-i" href="#roboty"><img src="/assets/images/works/luxco.webp" alt="Luxco — робота Дмитрія Балана" width="720" height="405" loading="lazy" decoding="async"><span><b>Luxco</b><small>Лендінг · HTML/CSS/JS</small></span></a><a class="mq-i" href="#roboty" tabindex="-1" aria-hidden="true"><img src="/assets/images/works/armoni.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><span><b>Naki Professional</b><small>Лендінг · WordPress</small></span></a><a class="mq-i" href="#roboty" tabindex="-1" aria-hidden="true"><img src="/assets/images/works/tarmedia.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><span><b>TarMedia</b><small>Сайт агенції · WordPress</small></span></a><a class="mq-i" href="#roboty" tabindex="-1" aria-hidden="true"><img src="/assets/images/works/balan-study.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><span><b>Balan Study</b><small>Онлайн-школа · HTML/CSS/JS</small></span></a><a class="mq-i" href="#roboty" tabindex="-1" aria-hidden="true"><img src="/assets/images/works/monument-orativ.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><span><b>Monument-Orativ</b><small>Малий бізнес · WordPress</small></span></a><a class="mq-i" href="#roboty" tabindex="-1" aria-hidden="true"><img src="/assets/images/works/check-in-sea.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><span><b>Check in Sea</b><small>Онлайн-продаж · Wix</small></span></a><a class="mq-i" href="#roboty" tabindex="-1" aria-hidden="true"><img src="/assets/images/works/vasomed.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><span><b>Vasomed Clinic</b><small>Клініка в Чехії · WordPress</small></span></a><a class="mq-i" href="#roboty" tabindex="-1" aria-hidden="true"><img src="/assets/images/works/luxco.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><span><b>Luxco</b><small>Лендінг · HTML/CSS/JS</small></span></a></div></div>
+<div class="adv">
 <div><i>🎯</i><h3>Тільки те, що вам потрібно</h3><p>Не проходимо програму заради програми: беремо задачі з вашої роботи чи життя.</p></div>
 <div><i>🧘</i><h3>Без тиску</h3><p>Жодних оцінок і порівнянь. Перепитувати нормально, повертатися до теми теж.</p></div>
 <div><i>🕒</i><h3>Під ваш графік</h3><p>Ранок, обід, вечір чи вихідні. Якщо плани змінилися, переносимо.</p></div>
@@ -389,7 +405,7 @@ h1{font-size:clamp(2.1rem,5.4vw,3.6rem)}
 <nav aria-label="Сторінки сайту"><a href="/">Головна</a><a href="/dlya-ditey/">Дітям</a><a href="/dlya-pidlitkiv/">Підліткам</a><a href="/dlya-doroslykh/" aria-current="page">Дорослим</a></nav>
 </div></footer>
 <a class="btn fab" href="#probne">Записатися</a>
-<script src="/assets/js/aud.js?v=7" defer></script>
+<script src="/assets/js/aud.js?v=8" defer></script>
 <script src="/assets/js/snow.js?v=1" defer></script>
 <script src="/assets/js/app-show.js?v=1" defer></script>
 </body>

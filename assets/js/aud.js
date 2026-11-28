@@ -1,5 +1,6 @@
 /* Спільний скрипт сторінок для аудиторій: меню, заявка в Telegram, поява блоків, плаваюча кнопка. */
 (function () {
+  window.__aud = true; // скрипт працює — анімацію появи можна лишати (див. запобіжник у <head>)
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var TG = 'https://t.me/dmcbalan';
 
