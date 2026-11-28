@@ -156,8 +156,13 @@
 
   // поява блоків
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    // спрацьовує, щойно край блоку зачепив екран (великі сітки карток теж)
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
     $$('.rv').forEach(function (e) { io.observe(e); });
+    // запобіжник: усе, що вже на екрані або вище, гарантовано видно (швидка прокрутка, перехід за якорем)
+    var sweep = function () { $$('.rv:not(.in)').forEach(function (e) { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in'); }); };
+    var st0; addEventListener('scroll', function () { clearTimeout(st0); st0 = setTimeout(sweep, 150); }, { passive: true });
+    addEventListener('hashchange', sweep); addEventListener('load', sweep); setTimeout(sweep, 1500);
     // плаваюча кнопка ховається, коли видно основні заклики
     var fab = $('.fab'), st = {};
     if (fab) {

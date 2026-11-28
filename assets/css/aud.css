@@ -89,8 +89,9 @@ section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 .fab.hide{opacity:0;transform:translateY(1rem);pointer-events:none}
 
 /* поява під час прокрутки */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.rv.in{opacity:1;transform:none}
+/* ховаємо для анімації лише коли скрипт точно працює (клас js ставить <head>); без скрипта все видно одразу */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 
 /* ---------- Нові спільні секції (оформлення беруть із токенів сторінки) ---------- */
