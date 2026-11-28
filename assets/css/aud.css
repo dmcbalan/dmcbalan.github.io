@@ -231,3 +231,7 @@ section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 .stories .gnav{margin-top:1.2rem}
 @media(max-width:56rem){.rvx{grid-template-columns:1fr}.deck{margin-right:1.6rem}}
 .tv .cp-body{height:auto;max-height:none}.tv .bub{opacity:1;transform:none}
+
+/* ритм сторінки: між сусідніми секціями один відступ, а не два підряд */
+main>section+section{padding-top:0}
+main>section{padding-bottom:clamp(3rem,6vw,5rem)}
