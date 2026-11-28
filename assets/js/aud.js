@@ -29,80 +29,66 @@
   var gen = encodeURIComponent('👋 Добрий день, Дмитре!\n\nХочу записатися на безкоштовний пробний урок у Balan Study 🚀\n\n💬 Підкажіть, будь ласка, вільні години та як підключитися.\nДякую! 🙏');
   $$('a.btn[href="' + TG + '"]').forEach(function (a) { a.href = TG + '?text=' + gen; });
 
-  // ---------- Глобус відгуків: картки (текст і відео) на 3D-кільці; крутиться пальцем, мишею, стрілками, пультом ----------
-  var globe = (function () {
-    var root = $('#g3'); if (!root) return null;
-    var ring = root.querySelector('.ring'), dots = $('#gdots'), cards = [], N = 0, ST = 0, ang = 0, tgt = 0, act = 0, cw = 240, Rk = 2, drag = null, moved = 0, vis = true, dirty = true;
-    function size() {
-      var w = root.clientWidth, m = w < 640, fs = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      cw = Math.min(w * (m ? .54 : .3), 16 * fs, Math.max(170, innerHeight * .42));
-      // на телефоні ширше кільце, щоб бокові картки не врізалися в центральну
-      Rk = N < 4 ? 1.3 : m ? 2.4 : 2;
-      root.style.setProperty('--cw', cw + 'px'); root.style.perspective = cw * 6 + 'px'; dirty = true;
-    }
-    function draw() {
-      var R = cw * Rk;
-      ring.style.transform = 'translateZ(' + (-R) + 'px)'; // передня картка — у площині екрана, без збільшення перспективою
+  // ---------- Відгуки: текстові — переписка в «телефоні», відео — колода сторіс ----------
+  // бульбашки з'являються по черзі, коли телефон потрапляє на екран
+  var chat = $('#cpBody');
+  function showBubbles() {
+    if (!chat) return;
+    var bs = [].slice.call(chat.querySelectorAll('.bub:not(.in)'));
+    bs.forEach(function (b, i) { setTimeout(function () { b.classList.add('in'); }, 250 + i * 450); });
+  }
+  if (chat) {
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var cio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { showBubbles(); cio.disconnect(); } }, { threshold: .25 });
+      cio.observe(chat);
+    } else chat.querySelectorAll('.bub').forEach(function (b) { b.classList.add('in'); });
+  }
+
+  // колода сторіс: передня картка зверху, наступні — віялом позаду; свайп, стрілки, крапки
+  var deck = (function () {
+    var root = $('#deck'); if (!root) return null;
+    var cards = [].slice.call(root.querySelectorAll('.story')), N = cards.length, act = 0, dots = $('#deckDots'), sx = null, moved = 0;
+    if (N < 2) { var nav = $('#deckNav'); if (nav) nav.hidden = true; }
+    dots.innerHTML = cards.map(function (c, i) { return '<button type="button" data-i="' + i + '" aria-label="Відео ' + (i + 1) + '"></button>'; }).join('');
+    function stop() { cards.forEach(function (c) { var v = c.querySelector('video'); v.pause(); }); }
+    function lay() {
       cards.forEach(function (c, i) {
-        var w = ((i * ST + ang) % 360 + 540) % 360 - 180, th = w * .44, f = Math.cos(th * Math.PI / 180), off = Math.abs(w) > 140;
-        c.style.transform = 'rotateY(' + th + 'deg) translateZ(' + R + 'px)';
-        c.style.opacity = off ? 0 : (.35 + .65 * Math.max(f, 0)).toFixed(2);
-        c.style.setProperty('--sh', (.5 * (1 - Math.max(f, 0))).toFixed(2));
-        c.style.zIndex = Math.round(f * 100) + 100;
-        c.style.pointerEvents = off ? 'none' : '';
+        var k = (i - act + N) % N, show = k < 3;
+        c.style.transform = 'translateX(' + (k * 13) + '%) rotate(' + (k * 5) + 'deg) scale(' + (1 - k * .07) + ')';
+        c.style.zIndex = 10 - k; c.style.opacity = show ? 1 - k * .18 : 0;
+        c.classList.toggle('on', k === 0); c.style.pointerEvents = show ? '' : 'none';
       });
-    }
-    function stop() { cards.forEach(function (c) { var v = c.querySelector('video'); if (v) v.pause(); }); }
-    function go(i) { if (!N) return; var n = ((i % N) + N) % N, d = -n * ST - tgt; d = ((d % 360) + 540) % 360 - 180; tgt += d; stop(); }
-    function sync() {
-      cards.forEach(function (c, i) { c.classList.toggle('on', i === act); });
       [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === act); });
     }
-    (function loop() {
-      if ((vis || drag) && N) {
-        ang += (tgt - ang) * .1; if (Math.abs(tgt - ang) < .01) ang = tgt;
-        draw();
-        var a = ((Math.round(-ang / ST) % N) + N) % N;
-        if (a !== act || dirty) { act = a; dirty = false; sync(); }
-      }
-      requestAnimationFrame(loop);
-    })();
+    function go(i) { stop(); act = ((i % N) + N) % N; lay(); }
     function toggle(c) {
-      var v = c && c.querySelector('video'); if (!v) return;
+      var v = c.querySelector('video');
       if (v.paused) { stop(); v.controls = true; v.play().catch(function () {}); } else v.pause();
     }
-    function build() {
-      cards = [].slice.call(ring.children); N = cards.length; ST = 360 / Math.max(N, 1);
-      dots.innerHTML = cards.map(function (c, i) { return '<button type="button" data-i="' + i + '" aria-label="Відгук ' + (i + 1) + '"></button>'; }).join('');
-      cards.forEach(function (c) {
-        if (c._b) return; c._b = 1;
-        c.addEventListener('click', function () { if (moved > 6) return; var i = cards.indexOf(c); if (i !== act) return go(i); toggle(c); });
-        var v = c.querySelector('video');
-        if (v) ['play', 'pause', 'ended'].forEach(function (ev) { v.addEventListener(ev, function () { c.classList.toggle('playing', !v.paused && !v.ended); }); });
-      });
-      size(); go(act); dirty = true;
-    }
+    cards.forEach(function (c, i) {
+      var v = c.querySelector('video');
+      ['play', 'pause', 'ended'].forEach(function (ev) { v.addEventListener(ev, function () { c.classList.toggle('playing', !v.paused && !v.ended); }); });
+      c.addEventListener('click', function () { if (moved > 8) return; if (i !== act) return go(i); toggle(c); });
+    });
     dots.onclick = function (e) { if (e.target.dataset.i != null) go(+e.target.dataset.i); };
-    $('#gprev').onclick = function () { go(act - 1); };
-    $('#gnext').onclick = function () { go(act + 1); };
+    $('#deckPrev').onclick = function () { go(act - 1); };
+    $('#deckNext').onclick = function () { go(act + 1); };
     root.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { go(act - 1); e.preventDefault(); }
       else if (e.key === 'ArrowRight') { go(act + 1); e.preventDefault(); }
       else if (e.key === 'Enter' || e.key === ' ') { toggle(cards[act]); e.preventDefault(); }
     });
-    root.addEventListener('pointerdown', function (e) { if (e.target.closest('video[controls]')) return; drag = { x: e.clientX, a: tgt, id: e.pointerId }; moved = 0; });
-    addEventListener('pointermove', function (e) { if (!drag || e.pointerId !== drag.id) return; var d = e.clientX - drag.x; moved = Math.max(moved, Math.abs(d)); if (moved > 6) { tgt = drag.a + d * .35; ang = tgt; } });
-    var end = function () { if (!drag) return; drag = null; if (moved > 6) { tgt = -Math.round(-tgt / ST) * ST; stop(); } setTimeout(function () { moved = 0; }, 0); };
-    addEventListener('pointerup', end); addEventListener('pointercancel', end);
-    addEventListener('resize', size);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (!vis) stop(); }, { threshold: .01 }).observe(root);
-    build();
-    return { build: build };
+    root.addEventListener('pointerdown', function (e) { if (e.target.closest('video[controls]')) return; sx = e.clientX; moved = 0; });
+    addEventListener('pointermove', function (e) { if (sx != null) moved = Math.max(moved, Math.abs(e.clientX - sx)); });
+    addEventListener('pointerup', function (e) { if (sx == null) return; var d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) go(act + (d < 0 ? 1 : -1)); setTimeout(function () { moved = 0; }, 0); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (!e[0].isIntersecting) stop(); }).observe(root);
+    lay();
+    return true;
   })();
 
-  // живі відгуки 5★ з кабінетів учнів (rozklad → Firestore reviews/), лише своєї вікової групи: <body data-aud="kids|teens|adults">
+  // живі відгуки 5★ з кабінетів учнів (rozklad → Firestore reviews/) своєї вікової групи — новими повідомленнями в переписці
   var aud = document.body.dataset.aud;
-  if (aud && globe && window.fetch) {
+  if (aud && chat && window.fetch) {
     var P = 'rozklad-zanyat-fe37b', K = 'AIzaSyC3sdw4lgVnVQ1srJjxQ__3TGTBnmLQOZQ';
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
     fetch('https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents/reviews?pageSize=200&key=' + K)
@@ -114,11 +100,11 @@
         }).filter(function (x) { return x.a === aud && !x.h && x.t && /^\d{4}-\d{2}-\d{2}$/.test(x.d); })
           .sort(function (a, b) { return b.d.localeCompare(a.d); }).slice(0, 6);
         if (!L.length) return;
-        $('#g3 .ring').insertAdjacentHTML('afterbegin', L.map(function (x) {
-          return '<figure class="gc txt"><span class="st">★★★★★</span><p>' + esc(x.t) + '</p><footer>' + esc(x.n || 'Учень') +
-            '<small>оцінка уроку в кабінеті · ' + new Date(x.d + 'T12:00').toLocaleDateString('uk', { day: 'numeric', month: 'long' }) + '</small></footer></figure>';
+        chat.insertAdjacentHTML('beforeend', '<div class="day">Оцінки уроків з кабінету учня</div>' + L.map(function (x) {
+          return '<div class="bub live"><p>' + esc(x.t) + '</p><span class="who">' + esc(x.n || 'Учень') + ' · ★★★★★ · ' +
+            new Date(x.d + 'T12:00').toLocaleDateString('uk', { day: 'numeric', month: 'long' }) + '</span></div>';
         }).join(''));
-        globe.build();
+        showBubbles();
       }).catch(function () {});
   }
 
@@ -148,9 +134,9 @@
       });
       return best;
     };
-    if ($('#g3')) $('#g3').setAttribute('tabindex', '0');
+
     // як на головній: змістові картки теж «зупинки» для пульта, щоб не перескакувати цілі секції
-    $$('.who>*,.why ol>li,.why>li,.lvls>li,.steps4 .card,.tl>li,.check li,.adv>div,.res2>div,.ach>*,.outc>*,.lesson li,.cab li,.proj article,.tsteps li,.steps li,.fmt>div,.me').forEach(function (c) { if (!c.hasAttribute('tabindex')) c.tabIndex = 0; });
+    $$('.ai-list li,.who>*,.why ol>li,.why>li,.lvls>li,.steps4 .card,.tl>li,.check li,.adv>div,.res2>div,.ach>*,.outc>*,.lesson li,.cab li,.proj article,.tsteps li,.steps li,.fmt>div,.me').forEach(function (c) { if (!c.hasAttribute('tabindex')) c.tabIndex = 0; });
     addEventListener('keydown', function (e) {
       var dir = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd' }[e.key];
       if (!dir || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;

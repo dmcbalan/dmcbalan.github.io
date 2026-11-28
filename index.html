@@ -887,6 +887,16 @@ html.tv .tg{display:none}
 @media(max-width:52rem){.promo{grid-template-columns:1fr;text-align:center}.promo p{margin-inline:auto}.promo .pr-gift{justify-content:center;text-align:left}}
 @media(max-width:40rem){.promo{border-radius:1.5rem}.pr-timer{gap:.4rem}.pr-timer div{padding:.65rem .2rem;border-radius:.8rem}.pr-timer small{font-size:.68rem}}
 @media(max-width:21rem){.pr-timer{grid-template-columns:repeat(2,1fr)}}
+/* «Кожен предмет — разом із сучасним ШІ» */
+.aiband{display:grid;grid-template-columns:.95fr 1.05fr;gap:2.5rem;align-items:center;padding:clamp(1.6rem,4vw,3rem);border-radius:1.6rem;color:#fff;background:linear-gradient(135deg,#1A1F45,#3B2F7A 60%,#0E6E78);position:relative;overflow:hidden}
+.aiband::before{content:"";position:absolute;width:26rem;height:26rem;right:-9rem;top:-11rem;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.5),transparent 65%)}
+.aiband>*{position:relative}.aiband h2{color:#fff;margin:.4rem 0 .8rem}.aiband p{color:rgba(255,255,255,.82);margin:0}
+.aik{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#FFD23F}
+.aiband ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.aiband li{display:grid;grid-template-columns:minmax(10.5rem,auto) 1fr;gap:.3rem 1rem;align-items:center;padding:.9rem 1.1rem;border-radius:1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.aiband b::after{content:" + ШІ";font-size:.72rem;font-weight:800;padding:.12rem .45rem;margin-left:.4rem;border-radius:999px;background:#FFD23F;color:#1F2544;white-space:nowrap}
+.aiband li span{color:rgba(255,255,255,.85);font-size:.95rem}
+@media(max-width:56rem){.aiband{grid-template-columns:1fr;gap:1.5rem}}@media(max-width:34rem){.aiband li{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -898,14 +908,14 @@ html.tv .tg{display:none}
 
 <header class="hdr"><div class="wrap">
 <a class="logo" href="#top" aria-label="Balan Study — на початок"><svg class="lm" viewBox="0 0 40 40" aria-hidden="true"><use href="#lg"/></svg><span class="lw"><b>Balan</b><span>Study</span></span></a>
-<nav class="nav" aria-label="Основна навігація"><a href="#dlya-kogo">Для кого</a><a href="#napryamy">Курси</a><a href="#roboty">Роботи</a><a href="#perevagy">Переваги</a><a href="#video">Відео</a><a href="#vidguky">Відгуки</a><a href="#faq">Питання</a><a href="#pro-mene">Про мене</a></nav>
+<nav class="nav" aria-label="Основна навігація"><a href="#dlya-kogo">Для кого</a><a href="#shi">З ШІ</a><a href="#napryamy">Курси</a><a href="#roboty">Роботи</a><a href="#perevagy">Переваги</a><a href="#video">Відео</a><a href="#vidguky">Відгуки</a><a href="#faq">Питання</a><a href="#pro-mene">Про мене</a></nav>
 <a class="phone" href="tel:+380981796309"><i></i><span>+38 098 179 63 09</span></a>
 <a class="btn tg" href="https://t.me/balanschool" target="_blank" rel="noopener">Група в Telegram</a>
 <button class="theme" id="theme" aria-label="Змінити тему">🌓</button>
 <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
 </div>
 <nav class="mnav" id="mnav" aria-label="Меню" hidden>
-<a href="#dlya-kogo">Для кого</a><a href="#napryamy">Курси</a><a href="#roboty">Роботи</a><a href="#perevagy">Переваги</a><a href="#probne">Пробний урок</a><a href="#video">Відео</a><a href="#vidguky">Відгуки</a><a href="#faq">Питання</a><a href="#pro-mene">Про мене</a>
+<a href="#dlya-kogo">Для кого</a><a href="#shi">З ШІ</a><a href="#napryamy">Курси</a><a href="#roboty">Роботи</a><a href="#perevagy">Переваги</a><a href="#probne">Пробний урок</a><a href="#video">Відео</a><a href="#vidguky">Відгуки</a><a href="#faq">Питання</a><a href="#pro-mene">Про мене</a>
 <div class="mcta"><a class="btn" href="#probne">Пробний урок безкоштовно</a><a class="btn ghost" href="tel:+380981796309">Подзвонити</a><a class="btn ghost" href="https://t.me/balanschool" target="_blank" rel="noopener">Telegram</a></div>
 </nav></header>
 
@@ -914,7 +924,7 @@ html.tv .tg{display:none}
 <div>
 <span class="badge">🎁 Перший урок безкоштовно</span>
 <h1>Репетитор з інформатики та IT <span class="grad">онлайн</span></h1>
-<p class="lead">Перетворюю захоплення комп’ютером на корисні навички. Індивідуальні заняття українською для дітей, підлітків і дорослих. Від першої програми в Scratch до сайтів, ігор, відеомонтажу та Python. Усе під ваш вік, рівень та інтереси.</p>
+<p class="lead">Перетворюю захоплення комп’ютером на корисні навички. Індивідуальні заняття українською для дітей, підлітків і дорослих. Від першої програми в Scratch до сайтів, ігор, відеомонтажу та Python. <b>Кожен предмет поєдную з сучасними можливостями ШІ.</b></p>
 <div class="cta" id="heroCta"><a class="btn" href="https://t.me/dmcbalan" target="_blank" rel="noopener">Записатися на пробний урок</a><a class="btn ghost" href="#napryamy">Дивитися курси</a></div>
 <div class="stats"><div><b>5+</b><span>років викладання</span></div><div><b>8</b><span>напрямків навчання</span></div><div><b>1:1</b><span>індивідуально</span></div></div>
 </div>
@@ -930,7 +940,12 @@ html.tv .tg{display:none}
 <a href="/dlya-doroslykh/" style="--g1:#0FA58A;--g2:#2F7BFF"><h3>🧑‍💼 Дорослі · 18+</h3><p>Комп’ютерна грамотність, ШІ для роботи, Python з нуля, зміна професії. Без поспіху, у зручному темпі.</p><span class="aud-go">Курси для дорослих →</span></a>
 </div></div></section>
 
-<section id="napryamy" style="padding-top:0"><div class="wrap">
+<section id="shi" style="padding-top:0"><div class="wrap"><div class="aiband rv">
+<div><span class="aik">Головне</span><h2>Кожен предмет — разом із <span class="grad">сучасним ШІ</span></h2>
+<p>ШІ змінює всі професії, тому я не викладаю предмети «по-старому». На кожному занятті учень вчиться і самому предмету, і тому, як розумно використовувати ШІ: щоб він підсилював, а не думав замість людини.</p></div>
+<ul><li><b>Програмування й Python</b><span>ШІ пояснює помилки й підказує ідеї, а код учень пише й розуміє сам.</span></li><li><b>Ігри й мультики</b><span>Персонажі, фони й озвучка з ШІ, логіку програмуємо власноруч.</span></li><li><b>Сайти й дизайн</b><span>Тексти, картинки й ідеї з ШІ, а результат доводимо до ладу разом.</span></li><li><b>Відеомонтаж</b><span>Субтитри, обробка звуку й обкладинки з ШІ-інструментами.</span></li><li><b>Інформатика й робота</b><span>ШІ-помічник для навчання, документів, листів і рутини.</span></li></ul></div></div></section>
+
+<section id="napryamy"><div class="wrap">
 <h2 class="rv">Курси: що ми <span class="grad">вивчаємо</span></h2>
 <p class="lead rv">Оберіть напрямок і подивіться, що саме входить. Усі заняття адаптую під вік, рівень знань та інтереси учня.</p>
 <div class="grid" id="courses">
@@ -1288,7 +1303,7 @@ const first=$('#heroCta a');if(first)first.focus({preventScroll:true});
 <script>
 /* v8: scroll-spy */
 (function(){
-const ids=['dlya-kogo','napryamy','roboty','perevagy','probne','video','vidguky','faq','pro-mene','zapys'];
+const ids=['dlya-kogo','shi','napryamy','roboty','perevagy','probne','video','vidguky','faq','pro-mene','zapys'];
 const secs=ids.map(id=>document.getElementById(id)).filter(Boolean);
 const links=[...document.querySelectorAll('.nav a[href^="#"],.mnav a[href^="#"]:not(.btn)')];
 const hdr=document.querySelector('.hdr');let cur=null,raf=0;
