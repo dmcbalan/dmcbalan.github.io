@@ -6,7 +6,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 Onest
 img,video,svg{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--font-h);line-height:1.15;margin:0;overflow-wrap:break-word}
-h1{font-size:clamp(1.7rem,7vw,3.9rem);letter-spacing:-.02em;hyphens:auto}
+h1{font-size:clamp(1.7rem,7vw,3.9rem);letter-spacing:-.02em}
+/* заголовок першого екрана — від ширини своєї колонки: довге слово («Програмування») завжди вміщається */
+.hero .wrap>div:first-child{container-type:inline-size}
+@supports (font-size:1cqi){.hero h1{font-size:clamp(1.6rem,8.6cqi,3.9rem)}}
 .hero .wrap>*,.wrap>*{min-width:0}
 .pill,.badge,.tag{flex-wrap:wrap;max-width:100%}
 h2{font-size:clamp(1.7rem,4.2vw,2.7rem);letter-spacing:-.015em;margin-bottom:.7rem}
@@ -136,4 +139,46 @@ section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 .vnote{font-size:.88rem;color:var(--mute);margin:.6rem 0 0}
 .live-h{font-size:1.1rem;margin:2.2rem 0 1rem}
 /* великі екрани */
-@media(min-width:100rem){.wrap{width:min(80rem,100%)}body{font-size:1.125rem}}
+/* великі екрани — як на головній: масштабуємо все через корінний шрифт (px: у media rem завжди 16px) */
+@media(min-width:1700px){html{font-size:19px}}
+@media(min-width:2300px){html{font-size:25px}}
+@media(min-width:3200px){html{font-size:34px}}
+
+/* ---------- Глобус відгуків: текст + відео на 3D-кільці ---------- */
+.g3{position:relative;height:calc(var(--cw,15rem) * 1.95);perspective:1500px;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow-x:clip;margin-top:1.5rem;outline:none}
+.g3 .ring{position:absolute;inset:0;transform-style:preserve-3d}
+.gc{position:absolute;left:50%;top:50%;width:var(--cw,15rem);height:calc(var(--cw,15rem) * 16 / 9);margin:calc(var(--cw,15rem) * -.89) 0 0 calc(var(--cw,15rem) / -2);border-radius:var(--r);overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity;transition:box-shadow .3s;box-shadow:var(--gc-sh,0 24px 50px -24px rgba(0,0,0,.45));cursor:pointer}
+.gc::after{content:"";position:absolute;inset:0;background:var(--gc-shade,#000);opacity:var(--sh,0);pointer-events:none}
+.gc.on{box-shadow:0 30px 70px -24px var(--acc),0 0 0 2px var(--acc)}
+.gc.txt{margin:0;margin-top:calc(var(--cw,15rem) * -.89);margin-left:calc(var(--cw,15rem) / -2);padding:1.3rem 1.2rem;display:flex;flex-direction:column;background:var(--card);border:var(--card-bd,1px solid var(--line))}
+.gc.txt .st{color:#F5B301;letter-spacing:.15em}
+.gc.txt p{flex:1;overflow:auto;margin:.7rem 0 .9rem;font-size:.95rem;line-height:1.55;scrollbar-width:thin}
+.gc.txt footer{font-weight:700;font-size:.92rem}.gc.txt footer small{display:block;font-weight:500;color:var(--mute)}
+.gc.txt .q{font-size:2.4rem;line-height:.6;color:var(--acc);font-family:Georgia,serif;height:1.1rem}
+.gc.vid{background:#000}
+.gc.vid video{width:100%;height:100%;object-fit:cover}
+.gc.vid .pl{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.6));color:#fff;cursor:pointer}
+.gc.vid .pl span{width:4rem;height:4rem;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.gc.vid .cap{position:absolute;left:.9rem;bottom:.8rem;right:.9rem;color:#fff;font-weight:700;font-size:.9rem;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.gc.vid.playing .pl,.gc.vid.playing .cap{display:none}
+.gnav{display:flex;justify-content:center;align-items:center;gap:.6rem;margin-top:1rem}
+.gnav>button{width:2.8rem;height:2.8rem;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:1.3rem;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.gdots{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.gdots button{width:.6rem;height:.6rem;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
+.gdots button.on{width:1.6rem;background:var(--acc)}
+.ghint{text-align:center;font-size:.88rem;color:var(--mute);margin:.6rem 0 0}
+
+/* ---------- Телевізор (html.tv): пульт, великий фокус, без мобільного меню ---------- */
+.tv .hdr{position:static;backdrop-filter:none;-webkit-backdrop-filter:none}
+.tv .burger,.tv .mnav{display:none!important}
+.tv .nav,.tv .hdr .wrap>.btn{display:flex}
+.tv .nav a{padding:.45rem .8rem;border-radius:999px}
+.tv .wrap{width:auto;max-width:none;padding-inline:max(4vw,1.5rem)}
+.tv :focus-visible,.tv :focus{outline:.25rem solid #FFD23F;outline-offset:.3rem;box-shadow:0 0 0 .6rem rgba(255,210,63,.3)}
+.tv .btn:focus{transform:scale(1.06)}
+.tv .rv{opacity:1;transform:none}
+.tv .why-side,.tv .fit>div{position:static}
+.tv .fab{display:none}
+.tv .faq summary:focus{border-radius:var(--r)}
+

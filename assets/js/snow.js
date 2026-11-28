@@ -39,7 +39,8 @@
   var label = function () { btn.textContent = get() ? '❄️ Вимкнути сніг' : '❄️ Увімкнути сніг'; };
   btn.onclick = function () { try { localStorage.setItem(KEY, get() ? '0' : '1'); } catch (e) {} get() ? start() : stop(); label(); };
   label();
-  var foot = document.querySelector('footer .ft-bot, footer.ft nav, footer');
+  // саме футер сайту, а не <footer> усередині картки відгуку
+  var foot = document.querySelector('.ft-bot') || document.querySelector('footer.ft nav') || document.querySelector('body > footer');
   if (foot) foot.appendChild(btn);
   if (get()) start();
 })();
