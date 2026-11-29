@@ -179,7 +179,7 @@ a.aud-c,.aud>a{transition:transform .25s,box-shadow .25s}.aud>a:hover,.aud>a:foc
 .av{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:linear-gradient(135deg,var(--acc),var(--mint));flex:none}
 .stars{color:var(--hi);letter-spacing:.1em;font-size:.9rem;display:block}
 .r footer small{display:block;font-size:.76rem;opacity:.8;margin-top:.1rem}
-.r.live p{margin:auto 0;padding:.6rem 0 1.2rem;font-size:clamp(1.08rem,1.6vw,1.25rem);font-weight:500;line-height:1.45}
+.r.live p{margin:auto 0;padding:0;border-style:solid;border-color:transparent;border-width:.6rem 0 1.2rem;/* не padding: обрізаний текст ховається лише до краю padding, і 8-й рядок визирав би під кнопкою */font-size:clamp(1.08rem,1.6vw,1.25rem);font-weight:500;line-height:1.45}
 /* telegram */
 .tgb{contain:paint;border-radius:2rem;padding:clamp(1.8rem,5vw,3.5rem);color:#fff;background:linear-gradient(120deg,#1E6BFF,#7A4DFF 55%,#18C8B0);position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center}
 .tgb::after{content:"✈";position:absolute;right:-1rem;bottom:-3rem;font-size:14rem;opacity:.14;transform:rotate(-12deg)}
