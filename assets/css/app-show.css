@@ -38,7 +38,7 @@
   .as-tabs button{grid-template-columns:auto auto;padding:.5rem .8rem;border-radius:999px;gap:.45rem}
   .as-tabs button i{width:auto;height:auto;background:none!important;font-size:1.1rem}
   .as-tabs small,.as-tabs .bar{display:none!important}
-  .as-tabs [aria-selected="true"]{background:var(--acc,#3D5AFE);color:#fff}
+  .as-tabs [aria-selected="true"]{background:#3D5AFE;color:#fff}
   .as-mdesc{display:block!important}
 }
 .as-mdesc{display:none;text-align:center;color:var(--mute,#5C6380);margin:.4rem auto 1rem;max-width:30rem;min-height:3em}

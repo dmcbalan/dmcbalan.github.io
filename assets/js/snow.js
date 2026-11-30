@@ -42,5 +42,7 @@
   // саме футер сайту, а не <footer> усередині картки відгуку
   var foot = document.querySelector('.ft-bot') || document.querySelector('footer.ft nav') || document.querySelector('body > footer');
   if (foot) foot.appendChild(btn);
-  if (get()) start();
+  // після завантаження й паузи: анімація не забирає процесор у першого екрана
+  var later = function () { setTimeout(function () { if (get()) start(); }, 3000); };
+  document.readyState === 'complete' ? later() : addEventListener('load', later);
 })();
