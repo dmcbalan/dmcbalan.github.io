@@ -9,6 +9,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<script>(function(){var d=document.documentElement;if(location.hash.length>1)d.classList.add("cv-all");addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href").length>1)d.classList.add("cv-all")},true);addEventListener("hashchange",function(){if(d.classList.contains("cv-all"))return;d.classList.add("cv-all");var t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Репетитор з інформатики онлайн: IT-курси | Balan Study</title>
 <meta name="description" content="Індивідуальні онлайн-заняття з IT українською: Python, Scratch, ігри, сайти, дизайн, відеомонтаж і ШІ. Для дітей, підлітків і дорослих. Перший урок безкоштовно.">
@@ -849,6 +850,10 @@ html.tv .tg{display:none}
  .wy-list li::before{margin-bottom:.45rem}
  .wy-list h3{font-size:.95rem;overflow-wrap:anywhere}
 }
+/* Блоки нижче першого екрана браузер розкладає, лише коли до них доскролили: перше малювання на телефоні ~1 с швидше.
+   cv-all вмикається перед переходом за якорем, щоб браузер знав справжні висоти й не промахнувся */
+main>section:not(#dlya-kogo){content-visibility:auto;contain-intrinsic-size:auto 900px}
+.cv-all main>section:not(#dlya-kogo){content-visibility:visible}
 /* Акція: пробний урок + 1 урок у подарунок, таймер циклом 2 доби */
 .promo{position:relative;overflow:hidden;isolation:isolate;border-radius:2rem;padding:clamp(1.6rem,5vw,3.2rem);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
  background:linear-gradient(var(--surf),var(--surf)) padding-box,linear-gradient(135deg,var(--acc),var(--acc2),var(--mint)) border-box;border:2px solid transparent;box-shadow:0 30px 70px -45px var(--acc)}
@@ -1214,7 +1219,7 @@ const endD=()=>{if(!dr)return;const was=mv>4;dr=null;if(was){const i=Math.max(0,
 addEventListener('pointerup',endD);addEventListener('pointercancel',endD);
 tr.addEventListener('click',e=>{if(mv>4){e.preventDefault();e.stopPropagation();mv=0}},true);
 tr.addEventListener('dragstart',e=>e.preventDefault());
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});build();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});requestAnimationFrame(()=>setTimeout(build)); /* після першого малювання: вимір ширини картки змушує розкласти сторінку */
 window.revRebuild=()=>{kids=[...tr.children];N=kids.length;tr.scrollLeft=0;build()}; /* після підвантаження живих відгуків */
 })();
 /* live reviews: оцінки 5★ з коментарем з кабінетів учнів (Firestore reviews/, лише читання) */
@@ -1235,7 +1240,7 @@ $('#theme').onclick=()=>{const d=document.documentElement,dk=matchMedia('(prefer
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
 addEventListener('scroll',()=>{$('#bar').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
 /* cursor */
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let mx=screen.width/2,my=screen.height/2,rx=mx,ry=my; /* screen, не innerWidth: на телефоні innerWidth до першого малювання змушує розкласти всю сторінку (+1.3 с) */
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(fine)$('#dotc').style.transform=`translate(${mx}px,${my}px)`;$('#glow').style.transform=`translate(${mx}px,${my}px)`;const c=e.target.closest&&e.target.closest('.card,.steps li,.gets>div,.pc');if(c){const b=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-b.left+'px');c.style.setProperty('--my',e.clientY-b.top+'px')}$('#ring').classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,summary,select,.vc:not(.playing)')))});
 if(fine)(function t(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;$('#ring').style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(t)})();
 const ph=$('#ph');ph.addEventListener('pointermove',e=>{const b=ph.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;$('#fr').style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});ph.addEventListener('pointerleave',()=>$('#fr').style.transform='');
@@ -1250,7 +1255,7 @@ function loadOne(i){i=((i%N)+N)%N;if(ready[i])return;ready[i]=true;const v=vids[
 function loadNear(){if(!started)return;loadOne(act);loadOne(act+1);loadOne(act-1)}
 new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;vids.forEach((v,i)=>v.poster=V[i].p);loadNear()}},{rootMargin:'600px'}).observe(globe);
 function size(){const w=globe.clientWidth,m=w<640,cw=Math.min(w*(m?.5:.45),250*(parseFloat(getComputedStyle(document.documentElement).fontSize)/16),Math.max(130,innerHeight*.45));Rk=m?1.7:2.1;globe.style.setProperty('--cw',cw+'px');globe.style.perspective=cw*(m?7:6)+'px';globe.style.height=cw*(m?2.55:3.05)+'px';dirty=true;return cw}
-let cw=size();addEventListener('resize',()=>{cw=size()});
+let cw=0;requestAnimationFrame(()=>setTimeout(()=>{cw=size()}));addEventListener('resize',()=>{cw=size()}); /* замір після першого малювання */
 function draw(){const R=cw*Rk;cards.forEach((c,i)=>{let w=((i*ST+ang)%360+540)%360-180;const th=w*.44,f=Math.cos(th*Math.PI/180);c.style.transform=`rotateY(${th}deg) translateZ(${R}px)`;c.style.opacity=Math.abs(w)>140?0:(.4+.6*Math.max(f,0)).toFixed(2);c.style.setProperty('--sh',(.55*(1-Math.max(f,0))).toFixed(2));c.style.zIndex=Math.round(f*100)+100})}
 function go(i){const n=((i%N)+N)%N;let d=-n*ST-tgt;d=((d%360)+540)%360-180;tgt+=d;stopAll()}
 function stopAll(){vids.forEach(v=>v.pause())}
@@ -1348,7 +1353,7 @@ function calc(){raf=0;const line=(hdr?hdr.getBoundingClientRect().bottom:0)+inne
  if(a===cur)return;cur=a;
  links.forEach(l=>{const on=l.getAttribute('href')==='#'+a;if(on)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')})}
 const q=()=>{if(!raf)raf=requestAnimationFrame(calc)};
-addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);calc();
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);q(); /* перший розрахунок — у кадрі малювання, а не під час розбору сторінки */
 })();
 </script>
 <script src="/assets/js/snow.js?v=2" defer></script>
