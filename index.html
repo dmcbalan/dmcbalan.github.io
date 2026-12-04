@@ -1279,7 +1279,7 @@ return{id:d.name.split('/').pop(),n:s('name'),c:s('course'),m:s('mime'),dur:n('d
 if(!L.length)return;var box=document.getElementById('vrLive');box.hidden=false;
 box.innerHTML='<h3>🎬 Нові відеовідгуки учнів</h3><div class="vr-row">'+L.map(function(x){return'<button class="vr-card" data-vr="'+e(x.id)+'" data-ch="'+x.ch+'" data-m="'+e(x.m)+'" aria-label="Відеовідгук: '+e(x.n)+'"><span class="vr-pl"><span>▶</span></span><span class="vr-cap"><b>'+e(x.n||'Учень')+'</b><small>'+(x.c?e(x.c)+' · ':'')+(x.dur?Math.round(x.dur)+' с':'')+'</small></span></button>'}).join('')+'</div>';
 box.onclick=function(ev){var b=ev.target.closest('[data-vr]');if(!b||b.dataset.busy)return;b.dataset.busy=1;
-var id=b.dataset.vr,n=+b.dataset.ch,m=/^video\/[\w.+-]+(;[\w=.,+ -]+)?$/.test(b.dataset.m)?b.dataset.m:'video/webm';b.querySelector('.vr-pl span').textContent='…';
+var id=b.dataset.vr,n=+b.dataset.ch,m=b.dataset.m.split(';')[0];if(!/^video\/[\w.+-]+$/.test(m))m='video/webm';b.querySelector('.vr-pl span').textContent='…';
 Promise.all(Array.from({length:n},function(_,i){return fetch(B+'/'+encodeURIComponent(id)+'/data/'+i+'?key='+K).then(function(r){return r.json()}).then(function(d){return d.fields&&d.fields.data&&d.fields.data.stringValue||''})}))
 .then(function(parts){return fetch('data:'+m+';base64,'+parts.join('')).then(function(r){return r.blob()})})
 .then(function(bl){var v=document.createElement('video');v.src=URL.createObjectURL(bl);v.controls=true;v.playsInline=true;v.autoplay=true;b.replaceWith(v);v.className='vr-card';v.play().catch(function(){})})
