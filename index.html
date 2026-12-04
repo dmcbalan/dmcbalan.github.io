@@ -44,10 +44,11 @@
 <meta name="twitter:description" content="Python, Scratch, ігри, сайти, дизайн, відеомонтаж і ШІ. Індивідуальні заняття українською. Перший урок безкоштовно.">
 <meta name="twitter:image" content="https://balanstudy.com.ua/assets/images/og-image.jpg">
 <meta name="twitter:image:alt" content="Balan Study — IT-курси онлайн для дітей, підлітків і дорослих">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link rel="preload" as="image" href="assets/images/dmytro-balan.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap"><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<!-- Шрифти з сайту (не Google Fonts): лише потрібні літери й ваги, 67 КБ замість 150 і без двох сторонніх з'єднань. Підмножини зроблено fontTools (subset + instancer) з файлів Google Fonts -->
+<style>@font-face{font-family:Onest;font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/onest-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+2116}@font-face{font-family:Onest;font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/onest-latin.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+2010-2027,U+2030,U+2039-203A,U+20AC,U+2122}@font-face{font-family:Onest;font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/onest-sym.woff2) format('woff2');unicode-range:U+2190-2193,U+2264}@font-face{font-family:Unbounded;font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/unbounded-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+2116}@font-face{font-family:Unbounded;font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/unbounded-latin.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+2010-2027,U+2030,U+2039-203A,U+20AC,U+2122}</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <script>(function(){var d=document.documentElement,u=navigator.userAgent||"",q=(location.search.match(/[?&]tv=([01])/)||[])[1];
 var tv=/SmartTV|SMART-TV|Tizen|Web0S|WebOS|NetCast|HbbTV|AppleTV|GoogleTV|Android[^)]*TV|BRAVIA|Viera|CrKey|Roku|PhilipsTV|Opera TV|DTV|VIDAA|Hisense|TV Safari/i.test(u)||/AFT[A-Z]/.test(u);
 if(q==="1")tv=true;if(q==="0")tv=false;if(tv)d.classList.add("tv");})();</script>
@@ -1223,7 +1224,7 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)}
 window.revRebuild=()=>{kids=[...tr.children];N=kids.length;tr.scrollLeft=0;build()}; /* після підвантаження живих відгуків */
 })();
 /* live reviews: оцінки 5★ з коментарем з кабінетів учнів (Firestore reviews/, лише читання) */
-(function(){var P='rozklad-zanyat-fe37b',K='AIzaSyC3sdw4lgVnVQ1srJjxQ__3TGTBnmLQOZQ';
+(function(){var P='rozklad-zanyat-fe37b',K='AIzaSyC3sdw4lgVnVQ1srJjxQ__3TGTBnmLQOZQ';function load(){
 /* лише 20 найсвіжіших: кожен візит = ≤ 20 читань, а не вся колекція (ліміт Firebase спільний із розкладом) */
 fetch('https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents:runQuery?key='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'reviews'}],orderBy:[{field:{fieldPath:'date'},direction:'DESCENDING'}],limit:20}})}).then(function(r){return r.ok?r.json():null}).then(function(j){j=j&&{documents:j.filter(function(x){return x.document}).map(function(x){return x.document})};
 if(!j||!j.documents)return;
@@ -1233,7 +1234,9 @@ var L=j.documents.map(function(d){var f=d.fields||{},s=function(k){return f[k]&&
 if(!L.length)return;
 document.getElementById('rev').insertAdjacentHTML('afterbegin',L.map(function(x){return'<figure class="r live" style="margin-inline:0"><span class="stars">★★★★★</span><p>'+e(x.t)+'</p><footer><span class="av">'+e((x.n||'У').charAt(0))+'</span><span>'+e(x.n||'Учень')+'<small>✓ оцінка уроку в кабінеті учня · '+new Date(x.d+'T12:00').toLocaleDateString('uk',{day:'numeric',month:'long'})+'</small></span></footer></figure>'}).join(''));
 if(window.revRebuild)revRebuild();
-}).catch(function(){});})();
+}).catch(function(){})}
+/* відгуки з Firebase — після завантаження сторінки, а не під час першого малювання */
+var later=function(){setTimeout(load,1500)};document.readyState==='complete'?later():addEventListener('load',later)})();
 /* theme */
 $('#theme').onclick=()=>{const d=document.documentElement,dk=matchMedia('(prefers-color-scheme:dark)').matches;const cur=d.dataset.theme||(dk?'dark':'light');d.dataset.theme=cur=='dark'?'light':'dark'};
 /* reveal + bar */
@@ -1255,7 +1258,7 @@ function loadOne(i){i=((i%N)+N)%N;if(ready[i])return;ready[i]=true;const v=vids[
 function loadNear(){if(!started)return;loadOne(act);loadOne(act+1);loadOne(act-1)}
 new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;vids.forEach((v,i)=>v.poster=V[i].p);loadNear()}},{rootMargin:'600px'}).observe(globe);
 function size(){const w=globe.clientWidth,m=w<640,cw=Math.min(w*(m?.5:.45),250*(parseFloat(getComputedStyle(document.documentElement).fontSize)/16),Math.max(130,innerHeight*.45));Rk=m?1.7:2.1;globe.style.setProperty('--cw',cw+'px');globe.style.perspective=cw*(m?7:6)+'px';globe.style.height=cw*(m?2.55:3.05)+'px';dirty=true;return cw}
-let cw=0;requestAnimationFrame(()=>setTimeout(()=>{cw=size()}));addEventListener('resize',()=>{cw=size()}); /* замір після першого малювання */
+let cw=0;requestAnimationFrame(()=>setTimeout(()=>{cw=size();draw()}));addEventListener('resize',()=>{cw=size()}); /* замір після першого малювання */
 function draw(){const R=cw*Rk;cards.forEach((c,i)=>{let w=((i*ST+ang)%360+540)%360-180;const th=w*.44,f=Math.cos(th*Math.PI/180);c.style.transform=`rotateY(${th}deg) translateZ(${R}px)`;c.style.opacity=Math.abs(w)>140?0:(.4+.6*Math.max(f,0)).toFixed(2);c.style.setProperty('--sh',(.55*(1-Math.max(f,0))).toFixed(2));c.style.zIndex=Math.round(f*100)+100})}
 function go(i){const n=((i%N)+N)%N;let d=-n*ST-tgt;d=((d%360)+540)%360-180;tgt+=d;stopAll()}
 function stopAll(){vids.forEach(v=>v.pause())}
