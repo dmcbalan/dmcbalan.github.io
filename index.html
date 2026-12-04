@@ -1275,7 +1275,7 @@ fetch(B+'?pageSize=12&key='+K).then(function(r){return r.ok?r.json():null}).then
 if(!j||!j.documents||!j.documents.length)return;
 var e=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
 var L=j.documents.map(function(d){var f=d.fields||{},s=function(k){return f[k]&&f[k].stringValue||''},n=function(k){return+(f[k]&&(f[k].integerValue||f[k].doubleValue)||0)};
-return{id:d.name.split('/').pop(),n:s('name'),c:s('course'),m:s('mime'),dur:n('dur'),ch:n('chunks'),d:s('date')}}).filter(function(x){return x.ch>0&&x.ch<=20}).sort(function(a,b){return b.d.localeCompare(a.d)});
+return{id:d.name.split('/').pop(),n:s('name'),c:s('course'),m:s('mime'),dur:n('dur'),ch:n('chunks'),d:s('date')}}).filter(function(x){return x.ch>0&&x.ch<=40}).sort(function(a,b){return b.d.localeCompare(a.d)});
 if(!L.length)return;var box=document.getElementById('vrLive');box.hidden=false;
 box.innerHTML='<h3>🎬 Нові відеовідгуки учнів</h3><div class="vr-row">'+L.map(function(x){return'<button class="vr-card" data-vr="'+e(x.id)+'" data-ch="'+x.ch+'" data-m="'+e(x.m)+'" aria-label="Відеовідгук: '+e(x.n)+'"><span class="vr-pl"><span>▶</span></span><span class="vr-cap"><b>'+e(x.n||'Учень')+'</b><small>'+(x.c?e(x.c)+' · ':'')+(x.dur?Math.round(x.dur)+' с':'')+'</small></span></button>'}).join('')+'</div>';
 box.onclick=function(ev){var b=ev.target.closest('[data-vr]');if(!b||b.dataset.busy)return;b.dataset.busy=1;
