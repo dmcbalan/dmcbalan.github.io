@@ -855,16 +855,6 @@ html.tv .tg{display:none}
    cv-all вмикається перед переходом за якорем, щоб браузер знав справжні висоти й не промахнувся */
 main>section:not(#dlya-kogo){content-visibility:auto;contain-intrinsic-size:auto 900px}
 .cv-all main>section:not(#dlya-kogo){content-visibility:visible}
-/* Нові відеовідгуки з кабінету учнів (videoReviews у Firestore): відео вантажиться лише після натискання */
-.vr-live{margin-top:2rem}
-.vr-live h3{font:700 1.1rem Unbounded,sans-serif;margin:0 0 .9rem;text-align:center}
-.vr-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
-.vr-card{position:relative;width:min(15rem,44vw);aspect-ratio:9/14;border:0;border-radius:1.3rem;padding:0;overflow:hidden;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(150deg,var(--acc),var(--acc2) 60%,var(--mint));box-shadow:0 18px 40px -22px var(--acc)}
-.vr-card .vr-pl{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem}
-.vr-card .vr-pl span{display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
-.vr-card .vr-cap{position:absolute;left:0;right:0;bottom:0;padding:.8rem;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-.vr-card .vr-cap b{display:block;font-size:1rem}.vr-card .vr-cap small{opacity:.9;font-size:.8rem}
-.vr-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 /* Відгуки з кабінету: кнопка «Ще N відгуків від …» і вікно з усіма відгуками учня */
 .r-all{align-self:flex-start;margin:-.3rem 0 1rem;padding:.35rem .8rem;border:0;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font:600 .85rem Onest,system-ui,sans-serif;cursor:pointer}
 .r-all:hover{background:color-mix(in srgb,var(--acc) 20%,transparent)}
@@ -1098,7 +1088,6 @@ main>section:not(#dlya-kogo){content-visibility:auto;contain-intrinsic-size:auto
 <noscript><div class="wrap"><ul><li><a href="assets/videos/review-1.mp4">Відеовідгук учня 1</a></li><li><a href="assets/videos/review-2.mp4">Відеовідгук учня 2</a></li><li><a href="assets/videos/review-3.mp4">Відеовідгук учня 3</a></li><li><a href="assets/videos/review-4.mp4">Відеовідгук учня 4</a></li><li><a href="assets/videos/review-5.mp4">Відеовідгук учня 5</a></li></ul></div></noscript>
 <div class="wrap"><div class="ctl" id="ctl"><button id="pp" aria-label="Грати чи пауза">▶</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Перемотування"><time id="tm">0:00 / 0:00</time><button id="mu" aria-label="Звук">🔊</button><button id="fs" aria-label="На весь екран">⛶</button></div>
 <div class="nv"><button id="pv" aria-label="Попереднє">‹</button><span id="dots" style="display:flex;gap:.5rem;align-items:center"></span><button id="nx" aria-label="Наступне">›</button></div></div>
-<div class="wrap"><div id="vrLive" class="vr-live" hidden></div></div>
 </section>
 
 <section id="vidguky"><div class="wrap">
@@ -1269,23 +1258,8 @@ m.addEventListener('click',function(k){if(k.target===m||k.target.closest('.rv-x'
 document.body.appendChild(m);m.querySelector('.rv-x').focus()});
 if(window.revRebuild)revRebuild();
 }).catch(function(){})}
-/* відеовідгуки з кабінету учнів: список — після завантаження, саме відео — лише після натискання ▶ */
-function vrLoad(){var B='https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents/videoReviews';
-fetch(B+'?pageSize=12&key='+K).then(function(r){return r.ok?r.json():null}).then(function(j){
-if(!j||!j.documents||!j.documents.length)return;
-var e=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
-var L=j.documents.map(function(d){var f=d.fields||{},s=function(k){return f[k]&&f[k].stringValue||''},n=function(k){return+(f[k]&&(f[k].integerValue||f[k].doubleValue)||0)};
-return{id:d.name.split('/').pop(),n:s('name'),c:s('course'),m:s('mime'),dur:n('dur'),ch:n('chunks'),d:s('date')}}).filter(function(x){return x.ch>0&&x.ch<=40}).sort(function(a,b){return b.d.localeCompare(a.d)});
-if(!L.length)return;var box=document.getElementById('vrLive');box.hidden=false;
-box.innerHTML='<h3>🎬 Нові відеовідгуки учнів</h3><div class="vr-row">'+L.map(function(x){return'<button class="vr-card" data-vr="'+e(x.id)+'" data-ch="'+x.ch+'" data-m="'+e(x.m)+'" aria-label="Відеовідгук: '+e(x.n)+'"><span class="vr-pl"><span>▶</span></span><span class="vr-cap"><b>'+e(x.n||'Учень')+'</b><small>'+(x.c?e(x.c)+' · ':'')+(x.dur?Math.round(x.dur)+' с':'')+'</small></span></button>'}).join('')+'</div>';
-box.onclick=function(ev){var b=ev.target.closest('[data-vr]');if(!b||b.dataset.busy)return;b.dataset.busy=1;
-var id=b.dataset.vr,n=+b.dataset.ch,m=b.dataset.m.split(';')[0];if(!/^video\/[\w.+-]+$/.test(m))m='video/webm';b.querySelector('.vr-pl span').textContent='…';
-Promise.all(Array.from({length:n},function(_,i){return fetch(B+'/'+encodeURIComponent(id)+'/data/'+i+'?key='+K).then(function(r){return r.json()}).then(function(d){return d.fields&&d.fields.data&&d.fields.data.stringValue||''})}))
-.then(function(parts){return fetch('data:'+m+';base64,'+parts.join('')).then(function(r){return r.blob()})})
-.then(function(bl){var v=document.createElement('video');v.src=URL.createObjectURL(bl);v.controls=true;v.playsInline=true;v.autoplay=true;b.replaceWith(v);v.className='vr-card';v.play().catch(function(){})})
-.catch(function(){b.querySelector('.vr-pl span').textContent='⚠';b.dataset.busy=''})}}).catch(function(){})}
 /* відгуки з Firebase — після завантаження сторінки, а не під час першого малювання */
-var later=function(){setTimeout(load,1500);setTimeout(vrLoad,2500)};document.readyState==='complete'?later():addEventListener('load',later)})();
+var later=function(){setTimeout(load,1500)};document.readyState==='complete'?later():addEventListener('load',later)})();
 /* theme */
 $('#theme').onclick=()=>{const d=document.documentElement,dk=matchMedia('(prefers-color-scheme:dark)').matches;const cur=d.dataset.theme||(dk?'dark':'light');d.dataset.theme=cur=='dark'?'light':'dark'};
 /* reveal + bar */
@@ -1297,38 +1271,55 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(fine)$('#dotc').
 if(fine)(function t(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;$('#ring').style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(t)})();
 const ph=$('#ph');ph.addEventListener('pointermove',e=>{const b=ph.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;$('#fr').style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});ph.addEventListener('pointerleave',()=>$('#fr').style.transform='');
 /* globe */
-const V=[1,2,3,4,5].map(n=>({s:'assets/videos/review-'+n+'.mp4',p:'assets/images/review-'+n+'-poster.jpg'}));
-const N=V.length,ST=360/N,ring=$('#ring3'),globe=$('#globe');let ang=0,tgt=0,act=0,drag=null,moved=0,vids=[];
-ring.innerHTML=V.map((v,i)=>`<div class="vc" data-i="${i}"><video playsinline preload="none" data-poster="${v.p}" aria-label="Відеовідгук учня ${i+1}"></video><button class="pl" aria-label="Відтворити відео ${i+1}"><span>▶</span></button></div>`).join('');
-$('#dots').innerHTML=V.map((_,i)=>`<i data-i="${i}"></i>`).join('');
-const cards=$$('.vc');vids=cards.map(c=>c.querySelector('video'));
-const ready=[];let started=false,vis=true,dirty=true,lastA=null,Rk=2.1;
-function loadOne(i){i=((i%N)+N)%N;if(ready[i])return;ready[i]=true;const v=vids[i];v.preload='metadata';v.src=V[i].s}
+let V=[1,2,3,4,5].map(n=>({s:'assets/videos/review-'+n+'.mp4',p:'assets/images/review-'+n+'-poster.jpg'}));
+const ring=$('#ring3'),globe=$('#globe');let N=0,ST=72,ang=0,tgt=0,act=0,drag=null,moved=0,vids=[],cards=[];
+let ready=[],started=false,vis=true,dirty=true,lastA=null,Rk=2.1,cur=null;
+/* відеовідгуки з кабінету учнів (videoReviews у Firestore): відео зібране зі шматків base64 — вантажиться, лише коли картка поруч */
+const FSV='https://firestore.googleapis.com/v1/projects/rozklad-zanyat-fe37b/databases/(default)/documents/videoReviews',FSK='AIzaSyC3sdw4lgVnVQ1srJjxQ__3TGTBnmLQOZQ';
+const liveSrc=x=>Promise.all(Array.from({length:x.ch},(_,i)=>fetch(FSV+'/'+encodeURIComponent(x.id)+'/data/'+i+'?key='+FSK).then(r=>r.json()).then(d=>d.fields&&d.fields.data&&d.fields.data.stringValue||'')))
+  .then(p=>fetch('data:'+x.m+';base64,'+p.join(''))).then(r=>r.blob()).then(b=>URL.createObjectURL(b));
+function loadOne(i){i=((i%N)+N)%N;if(ready[i])return;ready[i]=true;const v=vids[i],x=V[i];v.preload='metadata';if(x.live)liveSrc(x.live).then(u=>{v.src=u}).catch(()=>{ready[i]=false});else v.src=x.s}
 function loadNear(){if(!started)return;loadOne(act);loadOne(act+1);loadOne(act-1)}
-new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;vids.forEach((v,i)=>v.poster=V[i].p);loadNear()}},{rootMargin:'600px'}).observe(globe);
+const vcard=(v,i)=>`<div class="vc" data-i="${i}"><video playsinline preload="none" data-poster="${v.p||''}" aria-label="Відеовідгук учня ${i+1}"></video><button class="pl" aria-label="Відтворити відео ${i+1}"><span>▶</span></button></div>`;
+function build(){
+N=V.length;ST=360/N;ready=[];if(act>=N)act=0;
+ring.innerHTML=V.map(vcard).join('');
+$('#dots').innerHTML=V.map((_,i)=>`<i data-i="${i}"></i>`).join('');
+cards=$$('.vc');vids=cards.map(c=>c.querySelector('video'));
+if(started)vids.forEach((v,i)=>{if(V[i].p)v.poster=V[i].p});
+cards.forEach((c,i)=>c.addEventListener('click',()=>{if(moved>6)return;if(i!==act){go(i);return}toggle()}));
+vids.forEach(v=>['timeupdate','play','pause','loadedmetadata','ended','volumechange'].forEach(ev=>v.addEventListener(ev,()=>{if(v===cur)upd()})));
+vids.forEach((v,i)=>['play','playing','pause','ended','emptied'].forEach(ev=>v.addEventListener(ev,()=>cards[i].classList.toggle('playing',!v.paused&&!v.ended))));
+dirty=true;sync()}
+new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;vids.forEach((v,i)=>{if(V[i].p)v.poster=V[i].p});loadNear()}},{rootMargin:'600px'}).observe(globe);
 function size(){const w=globe.clientWidth,m=w<640,cw=Math.min(w*(m?.5:.45),250*(parseFloat(getComputedStyle(document.documentElement).fontSize)/16),Math.max(130,innerHeight*.45));Rk=m?1.7:2.1;globe.style.setProperty('--cw',cw+'px');globe.style.perspective=cw*(m?7:6)+'px';globe.style.height=cw*(m?2.55:3.05)+'px';dirty=true;return cw}
 let cw=0;requestAnimationFrame(()=>setTimeout(()=>{cw=size();draw()}));addEventListener('resize',()=>{cw=size()}); /* замір після першого малювання */
 function draw(){const R=cw*Rk;cards.forEach((c,i)=>{let w=((i*ST+ang)%360+540)%360-180;const th=w*.44,f=Math.cos(th*Math.PI/180);c.style.transform=`rotateY(${th}deg) translateZ(${R}px)`;c.style.opacity=Math.abs(w)>140?0:(.4+.6*Math.max(f,0)).toFixed(2);c.style.setProperty('--sh',(.55*(1-Math.max(f,0))).toFixed(2));c.style.zIndex=Math.round(f*100)+100})}
 function go(i){const n=((i%N)+N)%N;let d=-n*ST-tgt;d=((d%360)+540)%360-180;tgt+=d;stopAll()}
 function stopAll(){vids.forEach(v=>v.pause())}
-(function loop(){if(!vis&&!drag){requestAnimationFrame(loop);return}ang+=(tgt-ang)*.09;if(Math.abs(tgt-ang)<.01)ang=tgt;if(ang!==lastA||dirty){lastA=ang;dirty=false;draw()}const a=((Math.round(-ang/ST)%N)+N)%N;if(a!==act){act=a;sync()}requestAnimationFrame(loop)})();
+(function loop(){if(!N||(!vis&&!drag)){requestAnimationFrame(loop);return}ang+=(tgt-ang)*.09;if(Math.abs(tgt-ang)<.01)ang=tgt;if(ang!==lastA||dirty){lastA=ang;dirty=false;draw()}const a=((Math.round(-ang/ST)%N)+N)%N;if(a!==act){act=a;sync()}requestAnimationFrame(loop)})();
 function sync(){cards.forEach((c,i)=>c.classList.toggle('on',i==act));$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i==act));bind();loadNear()}
 $('#dots').onclick=e=>{if(e.target.dataset.i!=null)go(+e.target.dataset.i)};$('#pv').onclick=()=>go(act-1);$('#nx').onclick=()=>go(act+1);
 globe.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:tgt,id:e.pointerId};moved=0});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const d=e.clientX-drag.x;moved=Math.max(moved,Math.abs(d));tgt=drag.a+d*.35;ang=tgt});
 const endDrag=()=>{if(!drag)return;drag=null;if(moved>6){const i=Math.round(-tgt/ST);tgt=-i*ST;stopAll()}};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);addEventListener('blur',endDrag);
-cards.forEach((c,i)=>c.addEventListener('click',()=>{if(moved>6)return;if(i!==act){go(i);return}toggle()}));
-let cur=null;const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 function bind(){cur=vids[act];$('#seek').value=0;upd()}
-function upd(){if(!cur)return;const d=cur.duration||0;$('#seek').value=d?cur.currentTime/d*1000:0;$('#tm').textContent=fmt(cur.currentTime)+' / '+fmt(d);$('#pp').textContent=cur.paused?'▶':'⏸';cards[act].classList.toggle('playing',!cur.paused);$('#mu').textContent=cur.muted?'🔇':'🔊'}
+function upd(){if(!cur)return;const d=cur.duration||0;$('#seek').value=d&&isFinite(d)?cur.currentTime/d*1000:0;$('#tm').textContent=fmt(cur.currentTime)+' / '+fmt(d);$('#pp').textContent=cur.paused?'▶':'⏸';cards[act].classList.toggle('playing',!cur.paused);$('#mu').textContent=cur.muted?'🔇':'🔊'}
 function toggle(){loadOne(act);if(cur.paused){vids.forEach(v=>v!==cur&&v.pause());if(!cur.src){cur.addEventListener('loadedmetadata',()=>cur.play().catch(()=>{}),{once:true})}else cur.play().catch(()=>{})}else cur.pause();setTimeout(upd,60)}
-vids.forEach(v=>['timeupdate','play','pause','loadedmetadata','ended','volumechange'].forEach(ev=>v.addEventListener(ev,()=>{if(v===cur)upd()})));
 $('#pp').onclick=toggle;$('#seek').oninput=e=>{if(cur&&cur.duration)cur.currentTime=e.target.value/1000*cur.duration};
 $('#mu').onclick=()=>{const m=!cur.muted;vids.forEach(v=>v.muted=m);upd()};
 $('#fs').onclick=()=>{const v=cur;(v.requestFullscreen||v.webkitEnterFullscreen||v.webkitRequestFullscreen||(()=>{})).call(v)};
-vids.forEach((v,i)=>['play','playing','pause','ended','emptied'].forEach(ev=>v.addEventListener(ev,()=>cards[i].classList.toggle('playing',!v.paused&&!v.ended))));
-sync();
+build();
+/* після завантаження сторінки — схвалені відеовідгуки з кабінету: першими в глобус; обкладинка — кадр, який зберіг кабінет викладача */
+addEventListener('load',()=>setTimeout(()=>fetch(FSV+'?pageSize=20&key='+FSK).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.documents)return;
+  const L=j.documents.map(d=>{const f=d.fields||{},s=k=>f[k]&&f[k].stringValue||'',n=k=>+(f[k]&&(f[k].integerValue||f[k].doubleValue)||0),m=s('mime').split(';')[0],pp=s('poster');
+    return{id:d.name.split('/').pop(),ch:n('chunks'),d:s('date'),m:/^video\/[\w.+-]+$/.test(m)?m:'video/webm',p:/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(pp)?pp:''}})
+    .filter(x=>x.ch>0&&x.ch<=40).sort((a,b)=>b.d.localeCompare(a.d));
+  if(!L.length)return;
+  V=L.map(x=>({p:x.p,live:x})).concat(V);act=0;tgt=ang=0;build()}).catch(()=>{}),2500));
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(!vis)stopAll();else dirty=true},{threshold:.01}).observe(globe);
 /* floating CTA: hide while hero/final CTA is on screen */
 (function(){const fab=$('.fab'),st={};const upd2=()=>fab.classList.toggle('hide',!!(st.heroCta||st.finalCta||st.video));const io2=new IntersectionObserver(es=>es.forEach(e=>{st[e.target.id]=e.isIntersecting;upd2()}));['#heroCta','#finalCta','#video'].forEach(q=>{const el=$(q);if(el)io2.observe(el)})})();
